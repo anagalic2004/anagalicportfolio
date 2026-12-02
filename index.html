@@ -2406,6 +2406,19 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
 .izg-item figcaption span{display:block!important;font-size:12.5px!important;line-height:1.4;color:#8A9099!important;opacity:0;transform:translateY(-3px);transition:opacity .25s ease,transform .3s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .izg-item:hover figcaption span,.izg-item:focus-within figcaption span{opacity:1;transform:none}
 @media (hover:none){.izg-item figcaption span{opacity:1;transform:none;white-space:normal}}
+/* Perfume case study text */
+[data-view="perfume"] .pf-side > p:not(.lede):not(.kit-note){margin:0 0 4px;font-size:16px;line-height:1.6;color:#4E545F}
+[data-view="perfume"] .meta dd a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(90,22,80,.35)}
+[data-view="perfume"] .meta dd a:hover{color:#5A1650}
+.pf-prob p{margin:0}.pf-prob > * + *{margin-top:14px!important}
+.pf-q{margin:0;font-size:clamp(19px,1.9vw,24px);line-height:1.4;font-weight:500;color:#1E2128;max-width:46ch}
+.pf-goals,.pf-refs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pf-goals li,.pf-refs li{display:flex;flex-direction:column;gap:6px;padding:18px 18px 20px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(246,238,248,.6));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 10px 20px -14px rgba(150,70,150,.35),0 0 0 1px rgba(120,80,130,.1)}
+.pf-goals{counter-reset:g}
+.pf-goals li::before{counter-increment:g;content:"0" counter(g);font-size:12px;font-weight:600;letter-spacing:.06em;color:#9A5A8E}
+.pf-goals b,.pf-refs b{font-size:15.5px;font-weight:600;color:#2A2D33}
+.pf-goals span,.pf-refs span{font-size:14px;line-height:1.5;color:#6B717B}
+@media (max-width:760px){.pf-goals,.pf-refs{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -3533,22 +3546,22 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
     <div class="cs-top">
       <a class="back" href="#work">&larr; All work</a>
       <header class="cs-head">
-        <p class="label">Product design &middot; In progress</p>
+        <p class="label">Product design &middot; Independent project &middot; In progress</p>
         <h1 class="cs-title">Perfume Bottle</h1>
       </header>
       <div class="pf-top">
-        <figure class="pf-fig"><button type="button" class="tx-zoom pf-zoom" style="--ar:1581/2035" data-full="img/perfume/sketches.jpg" data-cap="Initial sketches &middot; bottle, cap and sprayer" aria-label="Enlarge: initial sketches"><img src="img/perfume/sketches.jpg" alt="Hand-drawn grey-shaded sketches of a rectangular perfume bottle with a wide flared cap: the bottle from the front, from an angle, and taken apart into the cap with its sprayer tube and the empty glass body" width="1581" height="2035"></button><figcaption class="label">Initial sketches &middot; Click to zoom in</figcaption></figure>
+        <figure class="pf-fig"><button type="button" class="tx-zoom pf-zoom" style="--ar:1581/2035" data-full="img/perfume/sketches.jpg" data-cap="Research drawing &middot; Amouage Interlude Man, taken apart" aria-label="Enlarge: research drawing of the Amouage Interlude Man bottle"><img src="img/perfume/sketches.jpg" alt="My hand-drawn, grey-shaded study of the Amouage Interlude Man bottle, a rectangular bottle with a wide flared cap: the bottle from the front, from an angle, and taken apart into the cap with its sprayer tube and the empty glass body" width="1581" height="2035"></button><figcaption class="label">Research drawing &middot; Amouage Interlude Man</figcaption></figure>
         <div class="pf-side">
-          <p class="lede">Designing the perfect perfume bottle, from the first sketch to the final form.</p>
+          <p class="lede">A perfume bottle designed for people with motion disabilities: easy to hold and spray, and still beautiful.</p>
           <p class="kit-note">Case study in progress &middot; more coming soon.</p>
-          <div class="todo"><p>Summary: two short sentences &mdash; what the bottle is, who it is for, and what makes it different.</p></div>
+          <p>An independent project with three teammates. We weren&rsquo;t satisfied with the accessible options on the market, so we set out to design a bottle that is accessible, practical and original. We focused on the physical design of the bottle, not the scent.</p>
           <dl class="meta">
-            <div><dt class="label">Role</dt><dd>Product designer</dd></div>
-            <div><dt class="label">What I did</dt><dd>Research, sketching, form and cap design</dd></div>
-            <div><dt class="label">Duration</dt><dd>2026 &ndash; in progress</dd></div>
-            <div><dt class="label">Tools</dt><dd>Hand sketching, Procreate</dd></div>
+            <div><dt class="label">Role</dt><dd>Team Lead, Product Designer, Graphic Designer</dd></div>
+            <div><dt class="label">What I did</dt><dd>Research, paper sketches, digital drawings, 3D design</dd></div>
+            <div><dt class="label">Timeline</dt><dd>Sep &ndash; Dec 2026</dd></div>
+            <div><dt class="label">Tools</dt><dd>Hand sketching, Procreate, Blender</dd></div>
+            <div><dt class="label">Team</dt><dd>Ana Galić, <a href="https://www.linkedin.com/in/nennin-toure/" target="_blank" rel="noopener">Nennin Toure</a>, Aisha, Ruth</dd></div>
           </dl>
-          <div class="todo"><p>Check the role, dates and tools above and add any teammates, class or mentor.</p></div>
         </div>
       </div>
     </div>
@@ -3556,14 +3569,15 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
     <div class="cs-step">
       <p class="label label-strong">Problem</p>
       <div class="cs-step-body">
-        <div class="todo"><p>The problem in one clear question. Example: &ldquo;How can a perfume bottle feel luxurious in the hand while staying easy to hold, spray and refill?&rdquo;</p></div>
+        <div class="pf-prob"><p class="pf-q">How might we design a perfume bottle that people with motion disabilities can hold and spray easily, without giving up a beautiful, original look?</p>
+        <p>Most accessible bottles on the market solve for function but look clinical, and most beautiful bottles are hard to grip and press. We wanted one that does both.</p></div>
       </div>
     </div>
 
     <div class="cs-step">
       <p class="label label-strong">Goals</p>
       <div class="cs-step-body">
-        <div class="todo"><p>Three short goals, for example: the shape and feel of the bottle &middot; how the cap and sprayer work &middot; the brand look and label.</p></div>
+        <ol class="pf-goals"><li><b>Accessible</b><span>Easy to grip, open and use with limited hand strength or motion.</span></li><li><b>Practical dispenser</b><span>A sprayer that takes little force and is easy to aim.</span></li><li><b>Original and recyclable</b><span>A shape people remember, made to be recycled.</span></li></ol>
       </div>
     </div>
 
@@ -3572,20 +3586,20 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
       <div class="cs-step-body">
         <section class="block-section" aria-label="Research">
           <p class="label">Research</p>
-          <div class="todo"><p>Bottles you studied, the materials, and what users or the market told you. Mood board images go here.</p></div>
+          <p class="kit-note">Before designing our own bottle, I drew bottles we admired to understand how they were built and why they worked:</p>
+          <ul class="pf-refs"><li><b>Carolina Herrera, Good Girl</b><span>Visually striking and original.</span></li><li><b>Rare Beauty, Rare Eau de Parfum</b><span>One of the first bottles designed to be accessible, and still original.</span></li><li><b>Amouage, Interlude Man</b><span>Simple, beautiful and memorable.</span></li></ul>
+          <p class="kit-note">The drawing at the top is my study of Amouage Interlude Man: the bottle from the front and at an angle, then taken apart into the cap, the sprayer tube and the glass body to see how the pieces fit together.</p>
         </section>
         <section class="block-section" aria-label="Sketches">
           <p class="label">Sketches</p>
-          <p class="kit-note">The first round: the bottle from the front and from an angle, then taken apart into the cap, the sprayer tube and the glass body to work out how the pieces fit together.</p>
-          <div class="todo"><p>Add more sketches or a short note on what you learned from this round.</p></div>
         </section>
         <section class="block-section" aria-label="Iterations">
           <p class="label">Iterations</p>
-          <div class="todo"><p>How the design changed between versions: 3D models, cap tests, prototypes, and why each change was made.</p></div>
+          
         </section>
         <section class="block-section" aria-label="Final design">
           <p class="label">Final design</p>
-          <div class="todo"><p>Renders or photos of the finished bottle, the packaging and the label.</p></div>
+          
         </section>
       </div>
     </div>
@@ -3593,14 +3607,14 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
     <div class="cs-step">
       <p class="label label-strong">Results</p>
       <div class="cs-step-body">
-        <div class="todo"><p>Feedback from testers, critiques or a class review, plus any numbers or awards.</p></div>
+        
       </div>
     </div>
 
     <div class="cs-step">
       <p class="label label-strong">Reflection</p>
       <div class="cs-step-body">
-        <div class="todo"><p>What you learned, and what you would change next.</p></div>
+        
       </div>
     </div>
 
