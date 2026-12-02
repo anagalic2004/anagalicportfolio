@@ -2419,6 +2419,21 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
 .pf-goals b,.pf-refs b{font-size:15.5px;font-weight:600;color:#2A2D33}
 .pf-goals span,.pf-refs span{font-size:14px;line-height:1.5;color:#6B717B}
 @media (max-width:760px){.pf-goals,.pf-refs{grid-template-columns:minmax(0,1fr)}}
+/* Perfume research drawings: cut-outs, shown large */
+.pf-study{margin-top:clamp(18px,2.4vw,30px)}
+.pf-study-h{margin:0 0 6px;display:flex;flex-direction:column;gap:4px;max-width:62ch}
+.pf-study-h b{font-size:16px;font-weight:600;color:#2A2D33}
+.pf-study-h span{font-size:14.5px;line-height:1.55;color:#6B717B}
+.pf-rd-row{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(16px,3vw,44px);padding-top:clamp(14px,2vw,24px)}
+.pf-rd{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.pf-rd .tx-zoom.bare{display:block;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0;cursor:zoom-in;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pf-rd .tx-zoom.bare:hover{transform:translateY(-6px) rotate(-1deg)}
+.pf-rd img{display:block;height:clamp(240px,30vw,420px);width:auto;max-width:100%;object-fit:contain}
+.pf-rd-parts img{height:clamp(230px,28vw,400px)}
+.pf-rd figcaption{margin-top:14px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pf-rd figcaption b{font-size:13.5px;font-weight:500;color:#4E545F}
+.pf-rd figcaption span{font-size:12.5px;color:#8A9099}
+@media (max-width:640px){.pf-rd-row{flex-wrap:wrap;justify-content:center;gap:26px 20px}.pf-rd-front img,.pf-rd-angle img{height:250px}.pf-rd-parts{flex-basis:100%}.pf-rd-parts img{height:auto;width:min(100%,300px)}}
 </style>
 </head>
 <body>
@@ -3588,7 +3603,7 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
           <p class="label">Research</p>
           <p class="kit-note">Before designing our own bottle, I drew bottles we admired to understand how they were built and why they worked:</p>
           <ul class="pf-refs"><li><b>Carolina Herrera, Good Girl</b><span>Visually striking and original.</span></li><li><b>Rare Beauty, Rare Eau de Parfum</b><span>One of the first bottles designed to be accessible, and still original.</span></li><li><b>Amouage, Interlude Man</b><span>Simple, beautiful and memorable.</span></li></ul>
-          <p class="kit-note">The drawing at the top is my study of Amouage Interlude Man: the bottle from the front and at an angle, then taken apart into the cap, the sprayer tube and the glass body to see how the pieces fit together.</p>
+          <div class="pf-study"><p class="pf-study-h"><b>Amouage, Interlude Man</b><span>My Procreate studies: the front, an angle, and the cap and sprayer taken apart from the glass body to see how the pieces fit together.</span></p><div class="pf-rd-row" data-gallery="Amouage Interlude Man"><figure class="pf-rd pf-rd-front"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-front.webp" data-cap="Amouage Interlude Man &middot; Front &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, front"><img src="img/perfume/research/amouage-front.webp" width="424" height="825" alt="The front of the Amouage Interlude Man bottle, drawn in Procreate: a deep blue glass body with a white sun emblem and two label bars, under a wide gold cap" loading="lazy"></button><figcaption><b>Front</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-angle"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-angle.webp" data-cap="Amouage Interlude Man &middot; Angle &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, angle"><img src="img/perfume/research/amouage-angle.webp" width="632" height="1400" alt="The Amouage Interlude Man bottle from an angle, drawn in Procreate, showing the depth of the blue glass and the curve of the gold cap" loading="lazy"></button><figcaption><b>Angle</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-parts"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-parts.webp" data-cap="Amouage Interlude Man &middot; Taken apart &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, taken apart"><img src="img/perfume/research/amouage-parts.webp" width="1344" height="1369" alt="The Amouage Interlude Man bottle taken apart, drawn in grey in Procreate: the flared cap with its sprayer tube on the left and the empty glass body on the right" loading="lazy"></button><figcaption><b>Taken apart</b><span>Procreate</span></figcaption></figure></div></div>
         </section>
         <section class="block-section" aria-label="Sketches">
           <p class="label">Sketches</p>
