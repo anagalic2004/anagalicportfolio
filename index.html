@@ -2459,6 +2459,13 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
 .pf-ideas-row .pf-photo{flex:0 0 clamp(200px,24vw,300px);max-width:none;margin:0}
 .pf-ideas-row .pf-ideas-p{margin:0;flex:1 1 0}
 @media (max-width:640px){.pf-ideas-row{flex-direction:column;align-items:flex-start}.pf-ideas-row .pf-photo{flex-basis:auto;width:min(100%,280px)}}
+/* Perfume research drawings: smaller */
+html body .pf-rd img{height:clamp(160px,16vw,240px)}
+html body .pf-rd-parts img{height:clamp(150px,15vw,225px)}
+html body .pf-rd-rb-full img{height:clamp(140px,14vw,205px)}
+html body .pf-rd-rb-body img,html body .pf-rd-rb-cap img{height:clamp(80px,8vw,115px)}
+html body .pf-rd-row{justify-content:flex-start!important;gap:clamp(28px,4.5vw,64px)}
+@media (max-width:640px){html body .pf-rd-front img,html body .pf-rd-angle img{height:180px}html body .pf-rd[class*="pf-rd-gg"] img{height:160px}html body .pf-rd-rb-full img{height:170px}html body .pf-rd-parts img{width:min(100%,230px);height:auto}html body .pf-rd-row{justify-content:center!important}}
 </style>
 </head>
 <body>
