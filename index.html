@@ -2455,6 +2455,10 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
 .pf-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .pf-photo figcaption{margin-top:10px;font-size:13.5px;font-weight:500;color:#4E545F}
 .pf-ideas-p{margin:14px 0 0;max-width:68ch;font-size:15.5px;line-height:1.65;color:#4E545F}
+.pf-ideas-row{display:flex;align-items:center;gap:clamp(20px,3vw,40px);margin-top:4px}
+.pf-ideas-row .pf-photo{flex:0 0 clamp(200px,24vw,300px);max-width:none;margin:0}
+.pf-ideas-row .pf-ideas-p{margin:0;flex:1 1 0}
+@media (max-width:640px){.pf-ideas-row{flex-direction:column;align-items:flex-start}.pf-ideas-row .pf-photo{flex-basis:auto;width:min(100%,280px)}}
 </style>
 </head>
 <body>
@@ -3628,8 +3632,8 @@ html body .mus-hall:not(.is-full) .pt .plaque{padding:5px!important;border:0!imp
         </section>
         <section class="block-section" aria-label="Rough ideas">
           <p class="label">Rough ideas</p>
-          <figure class="pf-photo"><button type="button" class="tx-zoom" data-full="img/perfume/ideas/design-ideas.jpg" data-cap="Some of our design ideas" aria-label="Enlarge: some of our design ideas"><img src="img/perfume/ideas/design-ideas.jpg" width="1350" height="1800" alt="Pencil sketches of perfume bottle ideas spread across several sheets of paper on a table: an hourglass bottle with butterfly wings and handwritten notes, bottles shaped like handbags with handles and buckles, and a sliding lock on the cap" loading="lazy"></button><figcaption>Some of our design ideas</figcaption></figure>
-          <p class="pf-ideas-p">Idea 1, the Butterfly, is an hourglass bottle with butterfly wings and finger grips at the waist, and its cap slides around the bottle to open it. Idea 2, the Handle, is a wide, low bottle with an arched handle to carry and grip it; the handle lid lifts off to reveal the sprayer. Idea 3, the Buckle, is a bag-like bottle with a buckle on the front and a wide flat top that is easy to press.</p>
+          <div class="pf-ideas-row"><figure class="pf-photo"><button type="button" class="tx-zoom" data-full="img/perfume/ideas/design-ideas.jpg" data-cap="Some of our design ideas" aria-label="Enlarge: some of our design ideas"><img src="img/perfume/ideas/design-ideas.jpg" width="1350" height="1800" alt="Pencil sketches of perfume bottle ideas spread across several sheets of paper on a table: an hourglass bottle with butterfly wings and handwritten notes, bottles shaped like handbags with handles and buckles, and a sliding lock on the cap" loading="lazy"></button><figcaption>Some of our design ideas</figcaption></figure>
+          <p class="pf-ideas-p">Idea 1, the Butterfly, is an hourglass bottle with butterfly wings and finger grips at the waist, and its cap slides around the bottle to open it. Idea 2, the Handle, is a wide, low bottle with an arched handle to carry and grip it; the handle lid lifts off to reveal the sprayer. Idea 3, the Buckle, is a bag-like bottle with a buckle on the front and a wide flat top that is easy to press.</p></div>
         </section>
         <section class="block-section" aria-label="Iterations">
           <p class="label">Iterations</p>
