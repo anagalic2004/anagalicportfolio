@@ -2503,6 +2503,36 @@ html body p.pf-study-h.pf-card{margin-bottom:4px}
 /* Rough ideas: three separate cards stacked to the photo's height */
 html body .pf-card.pf-ideas-card{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0;gap:14px;justify-content:stretch}
 html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify-content:center;margin:0!important;padding:clamp(16px,2vw,24px)!important;border:0!important;border-radius:20px;background:linear-gradient(155deg,#FCFCFD 0%,#F4F4F6 45%,#E9E9EC 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)}
+/* Home: group heading above the role & event cards */
+.gallery.framed .work-group-h{grid-column:1/-1;margin:clamp(18px,2.4vw,34px) 0 2px;padding-top:clamp(18px,2.4vw,30px);border-top:1px solid rgba(31,35,42,.08);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4E545F}
+/* Case study outline: eight numbered sections (Roles pages use four) */
+.cs8{margin-top:clamp(64px,8vw,112px);scroll-margin-top:90px}
+.cs8:first-of-type{margin-top:clamp(40px,5vw,64px)}
+.cs8-h{display:flex;align-items:baseline;gap:14px;margin:0 0 clamp(18px,2.2vw,28px);padding-bottom:14px;border-bottom:1px solid rgba(31,35,42,.08);font-size:clamp(22px,2.2vw,28px);font-weight:500;letter-spacing:-.01em;line-height:1.2;color:#1E2128;text-transform:none}
+.cs8-n{font-size:13px;font-weight:600;letter-spacing:.08em;color:#9A5A8E;font-variant-numeric:tabular-nums}
+.cs8 > .block-section,.cs8 > section,.cs8 > .cs-step{margin-top:0!important}
+.cs8 .block-section + .block-section{margin-top:clamp(28px,3.4vw,44px)!important}
+.cs8-p{margin:0 0 18px;max-width:72ch;font-size:15px;line-height:1.6;color:#7A808A}
+.cs8-soon{display:inline-flex}
+.cs8 h3.sec-title.ss-sub-h{margin-top:clamp(36px,4.4vw,56px)}
+/* Peaceland in the eight-section outline */
+.pl-card8{display:flex;flex-direction:column;gap:14px;max-width:780px;padding:clamp(22px,2.6vw,32px);border-radius:22px;background:linear-gradient(155deg,#FCFCFD 0%,#F4F4F6 45%,#E9E9EC 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)}
+.pl-card8 .pl-sum-a{display:flex;flex-direction:column;gap:10px}
+.pl-card8 .lede{margin:0;font-size:15px!important;line-height:24px!important;color:#7A808A!important}
+.pl-card8 .pl-sum-a .lede:first-child{font-size:clamp(16px,1.5vw,19px)!important;line-height:1.4!important;color:#4E545F!important}
+.pl-card8 .pl-q8{margin:0;padding-top:14px;border-top:1px solid #ECEDF0;font-size:15px;line-height:22.5px;font-weight:600;color:#4E545F}
+[data-view="peaceland"] .cs-top .cs8-h{margin-top:clamp(28px,3.4vw,44px)}
+.pl-fp-media{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center}
+.pl-fp-media .trailer.has-thumb{flex-direction:column;align-items:stretch;gap:14px;padding:12px 12px 16px;max-width:none;margin:0}
+.pl-fp-media .tr-thumb{width:100%;aspect-ratio:16/9}
+.pl-fp-media .pl-news{margin:0}
+.pl-fp-media .pl-news .tx-zoom{aspect-ratio:var(--ar)}
+@media (max-width:700px){.pl-fp-media{grid-template-columns:minmax(0,1fr)}}
+.cs8 .ss-outcome:has(> .ss-oc-col:only-child){grid-template-columns:minmax(0,1fr)!important}
+/* Roles & Event pages */
+.tx-res{margin-top:16px;grid-template-columns:minmax(0,1fr)!important}
+.rdh-brief-brand{margin-top:clamp(28px,3.4vw,44px)}
+.rdh-brief-brand h3.sec-title{margin:0;text-transform:none!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;color:#4E545F!important}
 </style>
 </head>
 <body>
@@ -2540,6 +2570,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     <section class="block-section" id="work" aria-labelledby="work-h">
       <h2 class="visually-hidden" id="work-h">Selected work</h2>
       <div class="grid gallery masonry m3 framed">
+      <h2 class="work-group-h" style="order:6">Roles &amp; Event Work</h2>
       <div class="m-col">
         <a class="card" style="--ar:1100/912;order:1" href="#peaceland" data-tags="games graphic research">
           <span class="card-pill">Peaceland<i aria-hidden="true">•</i><em>2026</em></span>
@@ -2549,7 +2580,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">Narrative-driven video game</p>
           </div>
         </a>
-        <a class="card" style="--ar:4/3;order:4" href="#vals" data-tags="research code">
+        <a class="card" style="--ar:4/3;order:2" href="#vals" data-tags="research code">
           <span class="card-pill">VALS<i aria-hidden="true">•</i><em>2025</em></span>
           <div class="cover ssr-cover vlr-cover" aria-hidden="true"><div class="ss1-phone"><div class="ss1-screen"><span class="ss1-isl"></span><img src="img/vals/reel/v1.webp" alt="" width="280" height="606" loading="lazy" style="--i:0"><img src="img/vals/reel/v2.webp" alt="" width="280" height="606" loading="lazy" style="--i:1"><img src="img/vals/reel/v3.webp" alt="" width="280" height="606" loading="lazy" style="--i:2"><img src="img/vals/reel/v4.webp" alt="" width="280" height="606" loading="lazy" style="--i:3"><img src="img/vals/reel/v5.webp" alt="" width="280" height="606" loading="lazy" style="--i:4"></div></div></div>
           <div class="card-body">
@@ -2557,7 +2588,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">AI voice assistant</p>
           </div>
         </a>
-        <a class="card" style="--ar:1598/846;order:7" href="#girls-who-code" data-tags="graphic">
+        <a class="card" style="--ar:1598/846;order:10" href="#girls-who-code" data-tags="graphic">
           <span class="card-pill">Girls Who Code<i aria-hidden="true">•</i><em>2025–26</em></span>
           <div class="cover gwc-cover gwc-talk" aria-hidden="true">
             <svg viewBox="0 0 1598 846" preserveAspectRatio="xMidYMax meet"><image href="img/gwc/talk/base.jpg" width="1598" height="846"/><g class="gt-h gt-hl" style="transform-origin:372px 462px"><image href="img/gwc/talk/head-l.webp" x="130" y="80" width="401" height="383"/></g><g class="gt-h gt-hm" style="transform-origin:950px 382px"><image href="img/gwc/talk/head-m.webp" x="785" y="20" width="346" height="363"/></g><g class="gt-h gt-hr" style="transform-origin:1300px 590px"><image href="img/gwc/talk/head-r.webp" x="1195" y="255" width="366" height="348"/></g><g class="gt-b gt-bm" style="transform-origin:730px 138px"><path d="M712 100 L758 138 L748 100 Z" class="gt-tail"/><rect x="440" y="10" width="350" height="96" rx="48"/><path d="M712 100 L758 138 L748 100 Z" class="gt-tail2"/><g class="gt-dots"><circle cx="587.0" cy="58.0" r="9"/><circle cx="615.0" cy="58.0" r="9"/><circle cx="643.0" cy="58.0" r="9"/></g><text x="615.0" y="72.0" text-anchor="middle">let&rsquo;s build it!</text></g><g class="gt-b gt-bl" style="transform-origin:546px 318px"><path d="M528 280 L518 318 L564 280 Z" class="gt-tail"/><rect x="486" y="190" width="318" height="96" rx="48"/><path d="M528 280 L518 318 L564 280 Z" class="gt-tail2"/><g class="gt-dots"><circle cx="617.0" cy="238.0" r="9"/><circle cx="645.0" cy="238.0" r="9"/><circle cx="673.0" cy="238.0" r="9"/></g><text x="645.0" y="252.0" text-anchor="middle">I&rsquo;ll design it &#9825;</text></g><g class="gt-b gt-br" style="transform-origin:1338px 268px"><path d="M1320 230 L1366 268 L1356 230 Z" class="gt-tail"/><rect x="1136" y="140" width="262" height="96" rx="48"/><path d="M1320 230 L1366 268 L1356 230 Z" class="gt-tail2"/><g class="gt-dots"><circle cx="1239.0" cy="188.0" r="9"/><circle cx="1267.0" cy="188.0" r="9"/><circle cx="1295.0" cy="188.0" r="9"/></g><text x="1267.0" y="202.0" text-anchor="middle">ooh, yes!</text></g></svg>
@@ -2570,7 +2601,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         </a>
       </div>
       <div class="m-col">
-        <a class="card" style="--ar:16/10;order:2" href="#tedx" data-tags="graphic">
+        <a class="card" style="--ar:16/10;order:7" href="#tedx" data-tags="graphic">
           <span class="card-pill">TEDxURochester<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover cover-video"><video class="cover-img" autoplay muted loop playsinline preload="auto" poster="img/tedx-cover/rehuman-poster.jpg" aria-hidden="true"><source src="img/tedx-cover/rehuman.webm" type="video/webm"><source src="img/tedx-cover/rehuman.mp4" type="video/mp4"></video></div>
           <div class="card-body">
@@ -2578,7 +2609,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">Event branding &amp; photography · <i>reHuman</i></p>
           </div>
         </a>
-        <a class="card" style="--ar:16/10;order:5" href="#izone" data-tags="graphic">
+        <a class="card" style="--ar:16/10;order:8" href="#izone" data-tags="graphic">
           <span class="card-pill">Barbara J. Burger iZone<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover iz-cover izr" aria-hidden="true">
             <img class="izr-bg" src="img/izone/rocket-bg.jpg" width="1400" height="906" alt="" loading="lazy"><img class="izr-ship" src="img/izone/rocket-ship.png" width="215" height="370" alt="" data-rocket>
@@ -2589,7 +2620,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">Marketing Assistant · Graphic Design Team</p>
           </div>
         </a>
-        <a class="card" style="--ar:1/1;order:8" href="#perfume" data-tags="product graphic">
+        <a class="card" style="--ar:1/1;order:3" href="#perfume" data-tags="product graphic">
           <span class="card-pill">Perfume Bottle<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover cover-soon"><img class="cover-img" src="img/perfume/cover.jpg" alt="" loading="lazy"><span class="soon-tag">Coming soon</span></div>
           <div class="card-body">
@@ -2597,17 +2628,17 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">Product design · in progress</p>
           </div>
         </a>
-        <div class="card card-soon" style="--ar:1/1;order:9" data-tags="graphic" aria-label="HOW TO, coming soon">
+        <a class="card" style="--ar:1/1;order:4" href="#howto" data-tags="graphic">
           <span class="card-pill">HOW TO<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover cover-soon howto-cover" aria-hidden="true"><span class="howto-word">HOW TO</span><span class="soon-tag">Coming soon</span></div>
           <div class="card-body">
             <div class="card-row" data-type="In progress"><h3>HOW TO</h3></div>
             <p class="card-type">In progress</p>
           </div>
-        </div>
+        </a>
       </div>
       <div class="m-col">
-        <a class="card" style="--ar:1/1;order:3" href="#soulshine" data-tags="product research">
+        <a class="card" style="--ar:1/1;order:5" href="#soulshine" data-tags="product research">
           <span class="card-pill">Soulshine<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover ssr-cover" aria-hidden="true"><div class="ss1-phone"><div class="ss1-screen"><span class="ss1-isl"></span><img src="img/soulshine/reel/s1.webp" alt="" width="280" height="607" loading="lazy" style="--i:0"><img src="img/soulshine/reel/s2.webp" alt="" width="280" height="607" loading="lazy" style="--i:1"><img src="img/soulshine/reel/s3.webp" alt="" width="280" height="607" loading="lazy" style="--i:2"><img src="img/soulshine/reel/s4.webp" alt="" width="280" height="607" loading="lazy" style="--i:3"><img src="img/soulshine/reel/s5.webp" alt="" width="280" height="607" loading="lazy" style="--i:4"></div></div></div>
           <div class="card-body">
@@ -2615,7 +2646,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <p class="card-type">Digital wellbeing website for a multi-sensory focus lamp &amp; companion app</p>
           </div>
         </a>
-        <a class="card" style="--ar:32/21;order:6" href="#rochester-design-hub" data-tags="graphic">
+        <a class="card" style="--ar:32/21;order:9" href="#rochester-design-hub" data-tags="graphic">
           <span class="card-pill">Rochester Design Hub<i aria-hidden="true">•</i><em>2026</em></span>
           <div class="cover cover-video rdh-feed"><video class="cover-img" autoplay muted loop playsinline preload="auto" poster="img/uo/rdh-feed-poster.jpg" aria-hidden="true"><source src="img/uo/rdh-feed.mp4" type="video/mp4"></video>
             
@@ -2641,6 +2672,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <p class="label">Narrative-driven video game</p>
         <h1 class="cs-title">Peaceland</h1>
       </header>
+<h2 class="cs8-h" id="pl-s1-h"><span class="cs8-n">01</span>Overview</h2>
 <div class="pl-top">
       <figure class="pl-fig"><img class="pl-mock pl-mock-cut" src="img/peaceland/cover-tablet-hands-cut.webp" alt="Two hands holding a tablet that shows the Peaceland: Choose Your Memory title art, the memory tree under a glass dome" width="1272" height="750"><figcaption class="label">Peaceland: Choose Your Memory · Title art</figcaption></figure>
       <div class="pl-side">
@@ -2654,38 +2686,28 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       </div>
     </div>
     </div>
-
-    <div class="cs-step">
-      <div class="cs-step-body">
-<div class="pl-sum">
-      <div class="cs-copy pl-summary">
+<div class="cs8" id="pl-s2" aria-labelledby="pl-s2-h">
+<h2 class="cs8-h" id="pl-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
+<div class="pl-card8">
         <div class="pl-sum-a">
         <p class="lede">A narrative video game about a country 30 years after a civil war.</p>
         <p class="lede pl-answer">Players relive survivors&rsquo; memories in a museum, and their choices shape its future.</p>
         <p class="lede pl-answer">Set in the fictional country of Streynia and built from real stories from the Balkans, it shows the war through the eyes of people on every side.</p>
         </div>
-        <div class="pl-sum-b">
-        <p class="pl-q">How can a game help young people move past divisions from a war they never lived through?</p>
-        <ul class="pl-goals"><li><strong>Player experience:</strong> step into the other side&rsquo;s story</li><li><strong>Authentic look:</strong> everything from real references</li><li><strong>Research:</strong> test if a game can reduce bias</li></ul>
-        </div>
-      </div>
-      <a class="trailer has-thumb" href="https://www.youtube.com/watch?v=tj5iqVu7Z1s&amp;t=80s" target="_blank" rel="noopener">
-      <span class="tr-thumb"><img class="tr-img" src="https://i.ytimg.com/vi/tj5iqVu7Z1s/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth&lt;=120&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/tj5iqVu7Z1s/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/tj5iqVu7Z1s/hqdefault.jpg'}else{this.remove()}"><span class="play" aria-hidden="true"></span></span>
-      <span class="trailer-text">
-        <span class="label">Trailer</span>
-        <span class="trailer-title">Watch Peaceland</span>
-        <span class="label">Opens on YouTube</span>
-      </span>
-    </a>
-      <figure class="pl-news"><button type="button" class="tx-zoom bare" style="--ar:1604/1383" data-full="img/peaceland/art/newspaper.webp" data-cap="Streynia Times · the in-game newspaper" aria-label="Enlarge: Streynia Times, the in-game newspaper"><img src="img/peaceland/art/newspaper.webp" alt="The in-game newspaper, the Streynia Times of May 14, 2025: Debut of the Memory Tree at the Mirnovo Museum, and 30 Years Since Ceasefire: Has anything changed?" width="1604" height="1383"></button></figure>
+<div class="pl-sum-b">        <p class="pl-q pl-q8">How can a game help young people move past divisions from a war they never lived through?</p></div>
+</div>
+</div>
 
-    </div>
-      </div>
-    </div>
-    <div class="cs-step">
-      <div class="cs-step-body">
+<div class="cs8" id="pl-s3" aria-labelledby="pl-s3-h">
+<h2 class="cs8-h" id="pl-s3-h"><span class="cs8-n">03</span>The Solution</h2>
+<p class="cs8-p">We designed the game around three goals:</p>
+<ol class="pf-goals"><li><b>Player experience</b><span>Step into the other side&rsquo;s story.</span></li><li><b>Authentic look</b><span>Everything drawn from real references.</span></li><li><b>Research</b><span>Test whether a game can reduce bias.</span></li></ol>
+</div>
+
+<div class="cs8" id="pl-s4" aria-labelledby="pl-s4-h">
+<h2 class="cs8-h" id="pl-s4-h"><span class="cs8-n">04</span>Process</h2>
 <section class="block-section wf" aria-label="Workflow">
-      <div class="sec-head"><p class="label label-strong">Process &ndash; Narrative Team</p><p class="label">Click a diagram to zoom in</p></div>
+      <div class="sec-head"><p class="label label-strong">Narrative Team</p><p class="label">Click a diagram to zoom in</p></div>
       <div class="wf-tabs" role="tablist" aria-label="Workflow diagrams">
         <button type="button" class="wf-tab" role="tab" id="wf-tab-0" aria-controls="wf-fig-0" aria-selected="true" tabindex="0">Overview</button>
         <button type="button" class="wf-tab" role="tab" id="wf-tab-1" aria-controls="wf-fig-1" aria-selected="false" tabindex="-1">Stage 1 · Research</button>
@@ -2698,19 +2720,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       <figure class="wf-fig" id="wf-fig-3" role="tabpanel" aria-labelledby="wf-tab-3" hidden><button type="button" class="tx-zoom wf-zoom" style="--ar:2688/720" data-full="img/peaceland/wf-stage3-cut.png?v=2" data-cap="Stage 3 · Playtest & results · Jul 3–31" aria-label="Enlarge: Stage 3 · Playtest & results · Jul 3–31"><img src="img/peaceland/wf-stage3-cut.png?v=2" alt="Stage 3 workflow: the developers build the Romeo and Juliet demo, playtest 1 in the DMST 101 and 104 courses, playtest 2 at MAGIC Spell Studios in the USA, playtest 3 with family across the Balkans, check whether it feels authentic, group the feedback into themes from the playtest notes, write conclusions, slides and the poster, finish the final game design document, and hand off to the next team on Jul 31." loading="lazy" width="2688" height="720"></button><figcaption class="label">Stage 3 · Playtest & results · Jul 3–31</figcaption></figure>
       <img class="wf-key" src="img/peaceland/wf-key-cut.png?v=2" alt="Key: rounded shape is start or end, diamond is a decision, rectangle is a process, cylinder is data, slanted box is an input, grey card is a note. A solid arrow is the next step, a dashed line uses or produces data, green and red tags are yes and no answers." loading="lazy" width="2170" height="172">
     </section>
-
-
 <section class="block-section" aria-labelledby="pitch-h">
       <div class="sec-head">
-        <div class="sec-head-l"><p class="label label-strong" id="pitch-h">Process &ndash; Design Team 2026</p><a class="sub-btn" href="https://docs.google.com/document/d/1SC378zWuMB42MeR5irhs17Wpv361CEoai3CuiOIdDi0/preview" target="_blank" rel="noopener">Read my process log <span aria-hidden="true">&nearr;</span></a></div>
+        <div class="sec-head-l"><p class="label label-strong" id="pitch-h">Design Team</p><a class="sub-btn" href="https://docs.google.com/document/d/1SC378zWuMB42MeR5irhs17Wpv361CEoai3CuiOIdDi0/preview" target="_blank" rel="noopener">Read my process log <span aria-hidden="true">&nearr;</span></a></div>
         <p class="label">Click an image to zoom in</p>
       </div>
       <p class="kit-note art-note">I led characterization and art research, so every character, place and artifact was researched and chosen before the Art Team drew it.<br>These drawings will be remodeled in 3D for the game.</p>
-      <div class="built-group"><div class="built built-gifs" role="group" aria-label="Gameplay">
-          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-kitchen.gif" data-cap="Kitchen memory" aria-label="Enlarge: Kitchen memory"><img src="img/peaceland/art/gif-kitchen.gif" alt="A memory scene in a family kitchen: one young man sits at the table while another stands in the foreground, looking worried" loading="lazy" width="800" height="450"></button></div></div><figcaption>Kitchen memory</figcaption></figure>
-          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-letter.gif" data-cap="Torn letter puzzle" aria-label="Enlarge: Torn letter puzzle"><img src="img/peaceland/art/gif-letter.gif" alt="Mini-game: the player pieces together a torn love letter signed by Ruzica" loading="lazy" width="800" height="450"></button></div></div><figcaption>Torn letter puzzle</figcaption></figure>
-          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-memory-tree.gif" data-cap="At the memory tree" aria-label="Enlarge: At the memory tree"><img src="img/peaceland/art/gif-memory-tree.gif" alt="Two characters stand in front of the memory tree in the museum, next to its War Memorial sign" loading="lazy" width="800" height="450"></button></div></div><figcaption>At the memory tree</figcaption></figure>
-        </div></div>
       <div class="more-art" id="more-art">
         <div class="more-art-in">
       <div class="built-group"><div class="reel-wrap"><div class="reel" role="group" aria-label="Scenes, scrolling slowly. Hover to pause, click a scene to enlarge it."><div class="reel-track">
@@ -2756,18 +2771,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       </div>
       <button type="button" class="see-more" id="see-more" aria-expanded="false" aria-controls="more-art"><span class="sm-t">See more</span><span class="sm-n">Artifacts, characters &amp; places</span><i aria-hidden="true"></i></button>
     </section>
-      </div>
-    </div>
-    <div class="cs-step">
-      <p class="label label-strong">Results</p>
-      <div class="cs-step-body">
-<figure class="question q-blue pl-quote">
-<span class="pl-q-tag">Key finding</span>
-      <p>Many players first bonded with the character most &ldquo;like them.&rdquo; By the end, they had switched.</p>
-    </figure>
+</div>
 
+<div class="cs8" id="pl-s5" aria-labelledby="pl-s5-h">
+<h2 class="cs8-h" id="pl-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
 <section class="block-section" aria-labelledby="pl-res-h">
-      <h2 class="label label-strong" id="pl-res-h">Player interviews</h2>
+      <p class="cs8-p">We ran playtests and player interviews with over 40 players in 4 regions and 3 languages, iterating on the prototype after each round.</p>
       <div class="stats">
         <div class="stat"><p class="label">Playtests</p><strong>40+</strong><span>players tested the prototype as we iterated on their feedback</span></div>
         <div class="stat"><p class="label">Regions</p><strong>4</strong><span>international regions for playtests and stakeholder interviews</span></div>
@@ -2783,9 +2792,41 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           </ul></div>
       </div>
     </section>
+</div>
 
+<div class="cs8" id="pl-s6" aria-labelledby="pl-s6-h">
+<h2 class="cs8-h" id="pl-s6-h"><span class="cs8-n">06</span>Iteration</h2>
+<p class="pf-soon cs8-soon">What we changed after playtests, before and after: coming soon.</p>
+</div>
+
+<div class="cs8" id="pl-s7" aria-labelledby="pl-s7-h">
+<h2 class="cs8-h" id="pl-s7-h"><span class="cs8-n">07</span>Final Product</h2>
+<div class="pl-fp-media">
+      <a class="trailer has-thumb" href="https://www.youtube.com/watch?v=tj5iqVu7Z1s&amp;t=80s" target="_blank" rel="noopener">
+      <span class="tr-thumb"><img class="tr-img" src="https://i.ytimg.com/vi/tj5iqVu7Z1s/maxresdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth&lt;=120&amp;&amp;!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/tj5iqVu7Z1s/hqdefault.jpg'}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/tj5iqVu7Z1s/hqdefault.jpg'}else{this.remove()}"><span class="play" aria-hidden="true"></span></span>
+      <span class="trailer-text">
+        <span class="label">Trailer</span>
+        <span class="trailer-title">Watch Peaceland</span>
+        <span class="label">Opens on YouTube</span>
+      </span>
+    </a>
+      <figure class="pl-news"><button type="button" class="tx-zoom bare" style="--ar:1604/1383" data-full="img/peaceland/art/newspaper.webp" data-cap="Streynia Times · the in-game newspaper" aria-label="Enlarge: Streynia Times, the in-game newspaper"><img src="img/peaceland/art/newspaper.webp" alt="The in-game newspaper, the Streynia Times of May 14, 2025: Debut of the Memory Tree at the Mirnovo Museum, and 30 Years Since Ceasefire: Has anything changed?" width="1604" height="1383"></button></figure>
+</div>
+<section class="block-section"><h3 class="sec-title ss-sub-h">Gameplay</h3>
+      <div class="built-group"><div class="built built-gifs" role="group" aria-label="Gameplay">
+          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-kitchen.gif" data-cap="Kitchen memory" aria-label="Enlarge: Kitchen memory"><img src="img/peaceland/art/gif-kitchen.gif" alt="A memory scene in a family kitchen: one young man sits at the table while another stands in the foreground, looking worried" loading="lazy" width="800" height="450"></button></div></div><figcaption>Kitchen memory</figcaption></figure>
+          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-letter.gif" data-cap="Torn letter puzzle" aria-label="Enlarge: Torn letter puzzle"><img src="img/peaceland/art/gif-letter.gif" alt="Mini-game: the player pieces together a torn love letter signed by Ruzica" loading="lazy" width="800" height="450"></button></div></div><figcaption>Torn letter puzzle</figcaption></figure>
+          <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-memory-tree.gif" data-cap="At the memory tree" aria-label="Enlarge: At the memory tree"><img src="img/peaceland/art/gif-memory-tree.gif" alt="Two characters stand in front of the memory tree in the museum, next to its War Memorial sign" loading="lazy" width="800" height="450"></button></div></div><figcaption>At the memory tree</figcaption></figure>
+        </div></div>
+</section>
+<section class="block-section"><h3 class="sec-title ss-sub-h">Results</h3>
+<figure class="question q-blue pl-quote">
+<span class="pl-q-tag">Key finding</span>
+      <p>Many players first bonded with the character most &ldquo;like them.&rdquo; By the end, they had switched.</p>
+    </figure>
+</section>
 <section class="block-section" aria-labelledby="pl-rec-h">
-      <h2 class="label label-strong" id="pl-rec-h">Recognition</h2>
+      <h3 class="sec-title ss-sub-h">Recognition</h3>
       <div class="noticed">
         <div class="noticed-main"><p class="label">Awards &amp; exhibitions</p>
           <ul class="noticed-list">
@@ -2810,10 +2851,6 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <p class="label rec-nyc-cap">NYC PIT Pop Up · Oculus, World Trade Center · November 8, 2026 · Invited by the CUNY PIT Lab, presented with Bella Miller</p>
       </div>
     </section>
-      </div>
-    </div>
-    <div class="cs-step">
-      <div class="cs-step-body">
 <div class="pl-links">
       <p class="kit-note pl-rq"><span class="label">Research question · Schwartz Discover Scholar</span>&ldquo;How might a video game about a fictional post-war country reduce inherited bias among people living in countries which have experienced brutal conflicts?&rdquo;</p>
       <div class="linkrow">
@@ -2821,10 +2858,58 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       <a class="biglink biglink-wide" href="https://www.canva.com/design/DAHTzHZxx1I/zd1EjBybpXDIA4-yon45hg/view" target="_blank" rel="noopener"><span><small>Pitch deck · Canva</small><strong>See the full pitch</strong></span><span class="arrow" aria-hidden="true">&#8599;</span></a>
     </div>
     </div>
-      </div>
-    </div>
+</div>
+
+<div class="cs8" id="pl-s8" aria-labelledby="pl-s8-h">
+<h2 class="cs8-h" id="pl-s8-h"><span class="cs8-n">08</span>Reflection</h2>
+<p class="pf-soon cs8-soon">What I learned and what&rsquo;s next: coming soon.</p>
+</div>
+
     <a class="next" href="#soulshine"><span class="label">Next project</span><span class="next-title">Soulshine &rarr;</span></a>
   </article>
+
+  <!-- HOW TO -->
+  <article class="view wrap" data-view="howto" hidden>
+
+    <div class="cs-top">
+      <a class="back" href="#work">&larr; All work</a>
+      <header class="cs-head">
+        <p class="label">In progress</p>
+        <h1 class="cs-title">HOW TO</h1>
+      </header>
+      <h2 class="cs8-h" id="ht-s1-h"><span class="cs8-n">01</span>Overview</h2>
+      <div class="pf-card ht-intro"><p>This project is in progress. Its full case study is coming soon.</p></div>
+    </div>
+<div class="cs8" id="ht-s2" aria-labelledby="ht-s2-h">
+<h2 class="cs8-h" id="ht-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s3" aria-labelledby="ht-s3-h">
+<h2 class="cs8-h" id="ht-s3-h"><span class="cs8-n">03</span>The Solution</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s4" aria-labelledby="ht-s4-h">
+<h2 class="cs8-h" id="ht-s4-h"><span class="cs8-n">04</span>Process</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s5" aria-labelledby="ht-s5-h">
+<h2 class="cs8-h" id="ht-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s6" aria-labelledby="ht-s6-h">
+<h2 class="cs8-h" id="ht-s6-h"><span class="cs8-n">06</span>Iteration</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s7" aria-labelledby="ht-s7-h">
+<h2 class="cs8-h" id="ht-s7-h"><span class="cs8-n">07</span>Final Product</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+<div class="cs8" id="ht-s8" aria-labelledby="ht-s8-h">
+<h2 class="cs8-h" id="ht-s8-h"><span class="cs8-n">08</span>Reflection</h2>
+<p class="pf-soon cs8-soon">Coming soon.</p>
+</div>
+  </article>
+
 
   <!-- SOULSHINE -->
   <article class="view wrap" data-view="soulshine" hidden>
@@ -2848,23 +2933,9 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       </div>
     </div>
     </div>
-
-<section class="block-section ss-lead" aria-labelledby="ss-sit-h">
-      <h2 class="sec-title" id="ss-sit-h">Scrolling is costing people their focus</h2>
-      <p class="ss-intro">We surveyed 31 students and young professionals, and these were our results:</p>
-      <div class="stats">
-        <div class="stat"><strong>71%</strong><span>say scrolling has hurt their ability to focus</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-focus-lb.webp" data-cap="Survey · Do you feel like scrolling in the past affects your ability to focus on longer tasks now? · 31 responses" aria-label="Enlarge the survey chart about scrolling and focus"><img src="img/soulshine/survey3d-focus-pie.webp" alt="3D chart for the question: Do you feel like scrolling in the past affects your ability to focus on longer tasks now? 38.7% yes, significantly; 32.3% yes, somewhat; 25.8% not sure; the rest no" loading="lazy" width="850" height="520"></button></div>
-        <div class="stat"><strong>74%</strong><span>have lost track of time while scrolling</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-time-lb.webp" data-cap="Survey · Have you ever lost track of time while scrolling? · 31 responses" aria-label="Enlarge the survey chart about losing track of time"><img src="img/soulshine/survey3d-time-pie.webp" alt="3D chart for the question: Have you ever lost track of time while scrolling? 54.8% yes, sometimes; 19.4% yes, frequently; 22.6% rarely; the rest never" loading="lazy" width="850" height="520"></button></div>
-        <div class="stat"><strong>61%</strong><span>want a physical device to remind them to stop</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-device-lb.webp" data-cap="Survey · How interested would you be in a physical device that reminds you to take a break from scrolling? · 31 responses" aria-label="Enlarge the survey chart about a physical device"><img src="img/soulshine/survey3d-device-pie.webp" alt="3D chart for the question: How interested would you be in a physical device that reminds you to take a break from scrolling? 38.7% somewhat interested; 22.6% very interested; 16.1% neutral; 19.4% not very interested; the rest not at all interested" loading="lazy" width="850" height="520"></button></div>
-      </div>
-      <div class="highlights two">
-        <div class="hl"><p class="label">What exists</p><p>Forest, One Sec, Opal and lockboxes act on the screen or lock the phone away.</p></div>
-        <div class="hl"><p class="label">What was missing</p><p>Research shows paired cues work best, yet nothing combined them.</p></div>
-      </div>
-    </section>
-
+<div class="cs8" id="ss-s1" aria-labelledby="ss-s1-h">
+<h2 class="cs8-h" id="ss-s1-h"><span class="cs8-n">01</span>Overview</h2>
 <section class="block-section ss-roles" aria-labelledby="ss-role-h">
-      <h2 class="sec-title" id="ss-role-h">My role</h2>
       <div class="ss-role-cards">
         <div class="hl ss-role-lead">
           <div class="ss-role-text"><p class="label">Team Lead</p><ul class="ss-pts"><li>Led a team of four across hardware and software</li><li>Ran our workflow, timeline and weekly priorities</li><li>Brought 15 users in at every stage</li></ul></div>
@@ -2875,9 +2946,74 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         </div>
       </div>
     </section>
+</div>
 
+<div class="cs8" id="ss-s2" aria-labelledby="ss-s2-h">
+<h2 class="cs8-h" id="ss-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
+<section class="block-section ss-lead" aria-labelledby="ss-sit-h">
+      <p class="ss-intro">Scrolling is costing people their focus. We surveyed 31 students and young professionals, and these were our results:</p>
+      <div class="stats">
+        <div class="stat"><strong>71%</strong><span>say scrolling has hurt their ability to focus</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-focus-lb.webp" data-cap="Survey · Do you feel like scrolling in the past affects your ability to focus on longer tasks now? · 31 responses" aria-label="Enlarge the survey chart about scrolling and focus"><img src="img/soulshine/survey3d-focus-pie.webp" alt="3D chart for the question: Do you feel like scrolling in the past affects your ability to focus on longer tasks now? 38.7% yes, significantly; 32.3% yes, somewhat; 25.8% not sure; the rest no" loading="lazy" width="850" height="520"></button></div>
+        <div class="stat"><strong>74%</strong><span>have lost track of time while scrolling</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-time-lb.webp" data-cap="Survey · Have you ever lost track of time while scrolling? · 31 responses" aria-label="Enlarge the survey chart about losing track of time"><img src="img/soulshine/survey3d-time-pie.webp" alt="3D chart for the question: Have you ever lost track of time while scrolling? 54.8% yes, sometimes; 19.4% yes, frequently; 22.6% rarely; the rest never" loading="lazy" width="850" height="520"></button></div>
+        <div class="stat"><strong>61%</strong><span>want a physical device to remind them to stop</span><button type="button" class="tx-zoom stat-chart" style="--ar:850/520" data-full="img/soulshine/survey3d-device-lb.webp" data-cap="Survey · How interested would you be in a physical device that reminds you to take a break from scrolling? · 31 responses" aria-label="Enlarge the survey chart about a physical device"><img src="img/soulshine/survey3d-device-pie.webp" alt="3D chart for the question: How interested would you be in a physical device that reminds you to take a break from scrolling? 38.7% somewhat interested; 22.6% very interested; 16.1% neutral; 19.4% not very interested; the rest not at all interested" loading="lazy" width="850" height="520"></button></div>
+      </div>
+      <div class="highlights two">
+        <div class="hl"><p class="label">What exists</p><p>Forest, One Sec, Opal and lockboxes act on the screen or lock the phone away.</p></div>
+        <div class="hl"><p class="label">What was missing</p><p>Research shows paired cues work best, yet nothing combined them.</p></div>
+      </div>
+    </section>
+</div>
+
+<div class="cs8" id="ss-s3" aria-labelledby="ss-s3-h">
+<h2 class="cs8-h" id="ss-s3-h"><span class="cs8-n">03</span>The Solution</h2>
+<section class="block-section">
+<p class="cs8-p">Soulshine pairs a desk lamp with a companion app. The lamp gives calm cues on your desk, and the app tracks scrolling without guilt, so the two work as one paired cue.</p>
+          <div class="ss-how">
+            <p class="ss-how-tag">How it works</p>
+            <ol>
+              <li><b>Dock your phone.</b> Set a session on the base timer and stand the phone face-away to charge, out of sight.</li>
+              <li><b>Focus in calm light.</b> The LED strip glows and slowly dims as the session runs.</li>
+              <li><b>Get a gentle nudge.</b> If you start scrolling, the app tells the lamp to cue you back with light, sound, scent or vibration.</li>
+              <li><b>Track without guilt.</b> The app logs TikTok and Instagram time and shows a virtual lamp that dims as you near your limit.</li>
+            </ol>
+          </div>
+</section>
+</div>
+
+<div class="cs8" id="ss-s4" aria-labelledby="ss-s4-h">
+<h2 class="cs8-h" id="ss-s4-h"><span class="cs8-n">04</span>Process</h2>
+<section class="block-section">
+<p class="cs8-p">After the survey, I built personas, wireframed the website and the app&rsquo;s core flows, mapped how people move through the site, and then designed it in high fidelity on iPhone.</p>
+      <div class="ss-flows" id="ss-web" style="margin-top:0">
+        <div class="ss-pair">
+        <figure class="ss-flow" style="flex:2.593"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1080" data-full="img/soulshine/wireframes.webp?v=2" data-cap="Low-fidelity wireframes of the Soulshine site on iPhone 17: About, Product, Companion app, Research and Team" aria-label="Enlarge the wireframes"><img src="img/soulshine/wireframes.webp?v=2" width="2800" height="1080" alt="Five grey low-fidelity wireframes on iPhone 17 screens: About, Product, Companion app, Research and Team" loading="lazy"></button></figure>
+        <figure class="ss-flow" style="flex:1.647"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1700" data-full="img/soulshine/userflow.webp" data-cap="User flow of the Soulshine site: from About to the menu, product, companion app tabs, research, citations, team and contact, plus the light and dark mode switch" aria-label="Enlarge the user flow"><img src="img/soulshine/userflow.webp" width="2800" height="1700" alt="User flow diagram of the Soulshine site on iPhone 17 screens, connected with arrows" loading="lazy"></button></figure>
+        </div>
+        <figure class="ss-flow ss-flow-wide"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2590/1625" data-full="img/soulshine/web-hifi.webp?v=3" data-cap="High-fidelity user flow of the Soulshine site on iPhone 17: About, menu, Product, Companion app, Research and Team" aria-label="Enlarge"><img src="img/soulshine/web-hifi.webp?v=3" width="2590" height="1625" alt="Final Soulshine website screens on iPhone 17, laid out like the user flow and connected with red arrows" loading="lazy"></button></figure>
+      </div>
+</section>
+</div>
+
+<div class="cs8" id="ss-s5" aria-labelledby="ss-s5-h">
+<h2 class="cs8-h" id="ss-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
+<section class="block-section">
+<p class="cs8-p">We brought 15 users in at every stage of the project, from the first sketches to the finished website.</p>
+<p class="pf-soon cs8-soon">What they found: coming soon.</p>
+</section>
+</div>
+
+<div class="cs8" id="ss-s6" aria-labelledby="ss-s6-h">
+<h2 class="cs8-h" id="ss-s6-h"><span class="cs8-n">06</span>Iteration</h2>
+<section class="block-section">
+<p class="cs8-p">I reworked the design after their feedback.</p>
+<p class="pf-soon cs8-soon">What changed, before and after: coming soon.</p>
+</section>
+</div>
+
+<div class="cs8" id="ss-s7" aria-labelledby="ss-s7-h">
+<h2 class="cs8-h" id="ss-s7-h"><span class="cs8-n">07</span>Final Product</h2>
 <section class="block-section" aria-labelledby="ss-site-h">
-      <h2 class="sec-title" id="ss-site-h">Website, companion app &amp; brand</h2>
+      <h3 class="sec-title ss-sub-h" id="ss-web-h" style="margin-top:0">Website</h3>
       <div class="ss-site-top">
       <figure class="mockup mbp-fig"><div class="mbp" aria-label="Laptop showing the Soulshine homepage switching between light and dark mode"><div class="mbp-lid"><div class="mbp-screen"><span class="mbp-bar"></span><video autoplay muted loop playsinline preload="metadata" poster="img/soulshine/site-modes2-poster.jpg"><source src="img/soulshine/site-modes2.webm" type="video/webm"><source src="img/soulshine/site-modes2.mp4" type="video/mp4"></video><span class="mbp-notch"></span></div></div><div class="mbp-base"><span class="mbp-lip"></span></div></div><figcaption class="label">The homepage in light and dark mode</figcaption></figure>
       <div class="ss-site-side">
@@ -2889,24 +3025,13 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
       </div>
         <nav class="ss-jump" aria-label="Jump to a part of this section">
         <button type="button" data-jump="ss-app-h">Lamp &amp; app</button>
-        <button type="button" data-jump="ss-web-h">Website</button>
         <button type="button" data-jump="ss-brand-h">Brand</button>
       </nav>
       </div>
       </div>
-      <h2 class="sec-title ss-sub-h" id="ss-web-h">Website</h2>
-      <div class="ss-flows" id="ss-web" style="margin-top:0">
-        <div class="ss-pair">
-        <figure class="ss-flow" style="flex:2.593"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1080" data-full="img/soulshine/wireframes.webp?v=2" data-cap="Low-fidelity wireframes of the Soulshine site on iPhone 17: About, Product, Companion app, Research and Team" aria-label="Enlarge the wireframes"><img src="img/soulshine/wireframes.webp?v=2" width="2800" height="1080" alt="Five grey low-fidelity wireframes on iPhone 17 screens: About, Product, Companion app, Research and Team" loading="lazy"></button></figure>
-        <figure class="ss-flow" style="flex:1.647"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1700" data-full="img/soulshine/userflow.webp" data-cap="User flow of the Soulshine site: from About to the menu, product, companion app tabs, research, citations, team and contact, plus the light and dark mode switch" aria-label="Enlarge the user flow"><img src="img/soulshine/userflow.webp" width="2800" height="1700" alt="User flow diagram of the Soulshine site on iPhone 17 screens, connected with arrows" loading="lazy"></button></figure>
-        </div>
-        <figure class="ss-flow ss-flow-wide"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2590/1625" data-full="img/soulshine/web-hifi.webp?v=3" data-cap="High-fidelity user flow of the Soulshine site on iPhone 17: About, menu, Product, Companion app, Research and Team" aria-label="Enlarge"><img src="img/soulshine/web-hifi.webp?v=3" width="2590" height="1625" alt="Final Soulshine website screens on iPhone 17, laid out like the user flow and connected with red arrows" loading="lazy"></button></figure>
-      </div>
-
     </section>
-
 <section class="block-section ss-app" aria-labelledby="ss-app-h">
-      <h2 class="sec-title" id="ss-app-h">The lamp &amp; companion app</h2>
+      <h3 class="sec-title ss-sub-h" id="ss-app-h">The lamp &amp; companion app</h3>
       <div class="ss-duo">
         <div class="ss-duo-r"><p class="ss-duo-tag">The companion app</p><div class="ss-duo-intro"><h3>Tracking without stress</h3><p>Tracks TikTok and Instagram time, runs focus sessions, and shows a virtual lamp that dims, with no guilt.</p></div>
         <figure class="ss-flow ss-duo-app"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1520" data-full="img/soulshine/app-screens.webp" data-cap="Companion app final screens on iPhone 17: Welcome, Lamp, Focus and Virtual" aria-label="Enlarge"><img src="img/soulshine/app-screens.webp" width="2800" height="1520" alt="Four polished dark Soulshine app screens on iPhone 17: welcome, lamp controls, a focus timer and the virtual lamp" loading="lazy"></button></figure>
@@ -2930,23 +3055,13 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <button type="button" data-part="stand">Phone stand</button>
             <button type="button" data-part="scent">Scent diffuser</button>
           </div>
-          <div class="ss-how">
-            <p class="ss-how-tag">How it works</p>
-            <ol>
-              <li><b>Dock your phone.</b> Set a session on the base timer and stand the phone face-away to charge, out of sight.</li>
-              <li><b>Focus in calm light.</b> The LED strip glows and slowly dims as the session runs.</li>
-              <li><b>Get a gentle nudge.</b> If you start scrolling, the app tells the lamp to cue you back with light, sound, scent or vibration.</li>
-              <li><b>Track without guilt.</b> The app logs TikTok and Instagram time and shows a virtual lamp that dims as you near your limit.</li>
-            </ol>
-          </div>
         </div>
       </div>
         </div>
       </div>
     </section>
-
 <section class="block-section ss-brand-sec" aria-labelledby="ss-brand-h">
-      <h2 class="sec-title ss-sub-h" id="ss-brand-h">Brand</h2>
+      <h3 class="sec-title ss-sub-h" id="ss-brand-h">Brand</h3>
       <div class="brand-kit ss-kit" id="ss-brand">
         <div class="ss-kit-row">
         <div class="brand-block">
@@ -3017,24 +3132,19 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         
       </div>
     </section>
-
-    <div class="cs-step">
-      <div class="cs-step-body">
-<section class="block-section ss-result" aria-labelledby="ss-res-h">
-      <h2 class="sec-title" id="ss-res-h">Outcome</h2>
-      <div class="ss-outcome">
-        <div class="ss-oc-col"><p class="ss-oc-tag">What we delivered</p>
+<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What we delivered</p>
           <ul class="noticed-list">
             <li><strong>A live website</strong> in light and dark mode, designed and built by me.</li>
             <li><strong>A final presentation</strong> delivered on schedule in May 2026.</li>
           </ul>
-        </div>
-        <div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving.</p></div>
-      </div>
-    </section>
+        </div></div></section>
+</div>
 
-      </div>
-    </div>
+<div class="cs8" id="ss-s8" aria-labelledby="ss-s8-h">
+<h2 class="cs8-h" id="ss-s8-h"><span class="cs8-n">08</span>Reflection</h2>
+<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving.</p></div></div></section>
+</div>
+
     
 
     <a class="back back-row" href="#work">&larr; Back to all work</a>
@@ -3063,32 +3173,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           </div>
         </div>
       </div>
-
+<div class="cs8" id="vl-s1" aria-labelledby="vl-s1-h">
+<h2 class="cs8-h" id="vl-s1-h"><span class="cs8-n">01</span>Overview</h2>
       <section class="block-section ss-lead vl-lead vl-open" aria-label="Overview">
         <p class="ss-intro">A browser extension that reads Terms &amp; Conditions aloud, in your language, before you click Accept.</p>
       </section>
-
-      <section class="block-section ss-lead vl-lead" aria-labelledby="vl-problem-h">
-        <h2 class="sec-title" id="vl-problem-h">The problem</h2>
-        <div class="vl-strip">
-          <div class="vl-cell"><strong>91%</strong><span>accept terms without reading them</span><em>Deloitte, 2017</em></div>
-          <div class="vl-cell"><strong>10,000+</strong><span>words in an average agreement</span></div>
-          <div class="vl-cell"><strong>2.2 billion</strong><span>people are visually impaired</span></div>
-        </div>
-      </section>
-
-      <section class="block-section vl-how-sec" aria-labelledby="vl-how-h">
-        <h2 class="sec-title" id="vl-how-h">How it works</h2>
-        <ol class="vl-steps">
-          <li><b>Install</b><span>in Chrome, Edge or Firefox</span></li>
-          <li><b>Browse</b><span>it spots any agreement</span></li>
-          <li><b>Listen</b><span>a spoken summary, in your language</span></li>
-          <li><b>Decide</b><span>risk rated low, medium or high</span></li>
-        </ol>
-      </section>
-
       <section class="block-section ss-roles vl-role" aria-labelledby="vl-role-h">
-        <h2 class="sec-title" id="vl-role-h">My role</h2>
         <div class="ss-role-cards">
           <div class="hl">
             <p class="label">Product Designer</p>
@@ -3100,9 +3190,57 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           </div>
         </div>
       </section>
+</div>
 
-      <section class="block-section" aria-labelledby="vl-site-h">
-        <h2 class="sec-title" id="vl-site-h">Designing the website</h2>
+<div class="cs8" id="vl-s2" aria-labelledby="vl-s2-h">
+<h2 class="cs8-h" id="vl-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
+      <section class="block-section ss-lead vl-lead" aria-labelledby="vl-problem-h">
+        <div class="vl-strip">
+          <div class="vl-cell"><strong>91%</strong><span>accept terms without reading them</span><em>Deloitte, 2017</em></div>
+          <div class="vl-cell"><strong>10,000+</strong><span>words in an average agreement</span></div>
+          <div class="vl-cell"><strong>2.2 billion</strong><span>people are visually impaired</span></div>
+        </div>
+      </section>
+</div>
+
+<div class="cs8" id="vl-s3" aria-labelledby="vl-s3-h">
+<h2 class="cs8-h" id="vl-s3-h"><span class="cs8-n">03</span>The Solution</h2>
+      <section class="block-section vl-how-sec" aria-labelledby="vl-how-h">
+        <ol class="vl-steps">
+          <li><b>Install</b><span>in Chrome, Edge or Firefox</span></li>
+          <li><b>Browse</b><span>it spots any agreement</span></li>
+          <li><b>Listen</b><span>a spoken summary, in your language</span></li>
+          <li><b>Decide</b><span>risk rated low, medium or high</span></li>
+        </ol>
+      </section>
+</div>
+
+<div class="cs8" id="vl-s4" aria-labelledby="vl-s4-h">
+<h2 class="cs8-h" id="vl-s4-h"><span class="cs8-n">04</span>Process</h2>
+<section class="block-section">
+<p class="cs8-p">I researched three language groups, then planned the site in three steps: low-fidelity wireframes, a user flow, and a high-fidelity flow on iPhone.</p>
+        <div class="ss-flows vl-flows" style="margin-top:0">
+          <div class="ss-pair">
+          <figure class="ss-flow" style="flex:2.669"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1049" data-full="img/vals/wireframes.webp" data-cap="Low-fidelity wireframes of the VALS site on iPhone: Home, About, Team, Demo and My Account" aria-label="Enlarge the wireframes"><img src="img/vals/wireframes.webp" width="2800" height="1049" alt="Five grey low-fidelity wireframes on iPhone screens: Home, About, Team, Demo and My Account" loading="lazy"></button></figure>
+          <figure class="ss-flow" style="flex:1.542"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2400/1556" data-full="img/vals/userflow.webp" data-cap="User flow of the VALS site: from Home to the menu, the demo and its summary, sign up and My Account, with About and Team off the menu" aria-label="Enlarge the user flow"><img src="img/vals/userflow.webp" width="2400" height="1556" alt="User flow diagram of wireframe screens connected by arrows: Home, Menu, Demo, Summary, Sign up and My Account, with About and Team below" loading="lazy"></button></figure>
+          </div>
+          <figure class="ss-flow ss-flow-wide"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:3000/917" data-full="img/vals/web-hifi.webp" data-cap="High-fidelity user flow of the VALS site on iPhone: Home, menu, Demo, Summary, Sign up and My Account" aria-label="Enlarge"><img src="img/vals/web-hifi.webp" width="3000" height="917" alt="Final VALS website screens on iPhone, laid out like the user flow and connected with red arrows" loading="lazy"></button></figure>
+        </div>
+</section>
+</div>
+
+<div class="cs8" id="vl-s5" aria-labelledby="vl-s5-h">
+<h2 class="cs8-h" id="vl-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
+<p class="pf-soon cs8-soon">Who tried VALS and what we found: coming soon.</p>
+</div>
+
+<div class="cs8" id="vl-s6" aria-labelledby="vl-s6-h">
+<h2 class="cs8-h" id="vl-s6-h"><span class="cs8-n">06</span>Iteration</h2>
+<p class="pf-soon cs8-soon">What we changed after testing: coming soon.</p>
+</div>
+
+<div class="cs8" id="vl-s7" aria-labelledby="vl-s7-h">
+<h2 class="cs8-h" id="vl-s7-h"><span class="cs8-n">07</span>Final Product</h2>
         <div class="ss-site-top">
           <figure class="mockup mbp-fig"><div class="mbp" aria-label="Laptop playing a tour of the VALS website, switching languages and moving through its pages"><div class="mbp-lid"><div class="mbp-screen"><span class="mbp-bar"></span><span class="mbp-notch"></span><video autoplay muted loop playsinline preload="metadata" poster="img/vals/site-tour2-poster.jpg"><source src="img/vals/site-tour2.webm" type="video/webm"><source src="img/vals/site-tour2.mp4" type="video/mp4"></video></div></div><div class="mbp-base"><span class="mbp-lip"></span></div></div></figure>
           <div class="ss-site-side">
@@ -3111,23 +3249,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
               <p>Every page, designed and coded by me.</p>
             </div>
             <nav class="ss-jump" aria-label="Jump to a part of this section">
-              <button type="button" data-jump="vl-web-h">Website</button>
-              <button type="button" data-jump="vl-feat-h">Features</button>
+                            <button type="button" data-jump="vl-feat-h">Features</button>
               <button type="button" data-jump="vl-brand-h">Brand</button>
             </nav>
           </div>
         </div>
-
-        <h2 class="sec-title ss-sub-h" id="vl-web-h">Website</h2>
-        <div class="ss-flows vl-flows" style="margin-top:0">
-          <div class="ss-pair">
-          <figure class="ss-flow" style="flex:2.669"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1049" data-full="img/vals/wireframes.webp" data-cap="Low-fidelity wireframes of the VALS site on iPhone: Home, About, Team, Demo and My Account" aria-label="Enlarge the wireframes"><img src="img/vals/wireframes.webp" width="2800" height="1049" alt="Five grey low-fidelity wireframes on iPhone screens: Home, About, Team, Demo and My Account" loading="lazy"></button></figure>
-          <figure class="ss-flow" style="flex:1.542"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2400/1556" data-full="img/vals/userflow.webp" data-cap="User flow of the VALS site: from Home to the menu, the demo and its summary, sign up and My Account, with About and Team off the menu" aria-label="Enlarge the user flow"><img src="img/vals/userflow.webp" width="2400" height="1556" alt="User flow diagram of wireframe screens connected by arrows: Home, Menu, Demo, Summary, Sign up and My Account, with About and Team below" loading="lazy"></button></figure>
-          </div>
-          <figure class="ss-flow ss-flow-wide"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:3000/917" data-full="img/vals/web-hifi.webp" data-cap="High-fidelity user flow of the VALS site on iPhone: Home, menu, Demo, Summary, Sign up and My Account" aria-label="Enlarge"><img src="img/vals/web-hifi.webp" width="3000" height="917" alt="Final VALS website screens on iPhone, laid out like the user flow and connected with red arrows" loading="lazy"></button></figure>
-        </div>
-
-        <h2 class="sec-title ss-sub-h" id="vl-feat-h">Features</h2>
+        <h3 class="sec-title ss-sub-h" id="vl-feat-h">Features</h3>
         <div class="ss-lead vl-feat">
           <div class="hl vl-acc"><p class="label">Accessibility</p>
             <ul class="ss-pts">
@@ -3147,9 +3274,8 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           <div class="hl"><p class="label">Payment flow</p><p>A one-time $5.99 purchase for lifetime access, from the sign-up form to an account page that confirms the plan.</p></div>
         </div>
       </section>
-
       <section class="block-section ss-brand-sec" aria-labelledby="vl-brand-h">
-        <h2 class="sec-title ss-sub-h" id="vl-brand-h">Brand</h2>
+        <h3 class="sec-title ss-sub-h" id="vl-brand-h">Brand</h3>
         <div class="brand-kit ss-kit vl-kit2">
           <div class="ss-kit-row">
             <div class="brand-block">
@@ -3206,13 +3332,17 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           </div>
         </div>
       </section>
+</div>
 
+<div class="cs8" id="vl-s8" aria-labelledby="vl-s8-h">
+<h2 class="cs8-h" id="vl-s8-h"><span class="cs8-n">08</span>Reflection</h2>
       <section class="block-section ss-result" aria-labelledby="vl-ref-h">
-        <h2 class="sec-title" id="vl-ref-h">Reflection</h2>
         <div class="ss-outcome vl-outcome">
-          <div class="ss-oc-col"><p class="ss-oc-tag">Outcome</p><p class="ss-oc-text">The live website is the final product, and it was also our final presentation. VALS taught me how to focus on the specific group I&rsquo;m designing for and put their needs above everything else, so usability and the overall UX and UI had to be clear and practical.</p></div>
+          <div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">The live website is the final product, and it was also our final presentation. VALS taught me how to focus on the specific group I&rsquo;m designing for and put their needs above everything else, so usability and the overall UX and UI had to be clear and practical.</p></div>
         </div>
       </section>
+</div>
+
 
       <a class="back back-row" href="#work">&larr; Back to all work</a>
       <a class="next" href="#tedx"><span class="label">Next project</span><span class="next-title"><span class="nc">TEDxURochester</span> &rarr;</span></a>
@@ -3254,13 +3384,26 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           <div class="vl-cell"><strong>100+</strong><span>people drawn by the event&rsquo;s programming and campaign</span><em>Attendees</em></div>
           <div class="vl-cell"><strong>5</strong><span>certificates, one for each speaker, handed out after their talks</span><em>Speakers</em></div>
           <div class="vl-cell"><strong>3</strong><span>logo, certificates and a sponsor slide, plus the event photos</span><em>Pieces</em></div>
+<div class="ss-outcome vl-outcome tx-res">
+          <div class="ss-oc-col"><p class="ss-oc-tag">Outcome</p><p class="ss-oc-text">TEDxURochester drew 100+ attendees, my sponsor slide ran on the big screen and on TV screens around campus, and the five speakers received their certificates at the end of the event.</p></div>
+</div>
         </div>
       </div>
     </div>
     <div class="cs-step">
       <div class="cs-step-body">
+<section class="block-section" aria-labelledby="tx-need-h">
+      <h2 class="sec-title" id="tx-need-h">The brief</h2>
+      <div class="ss-outcome vl-outcome">
+          <div class="ss-oc-col"><p class="ss-oc-tag">What TEDxURochester needed</p><p class="ss-oc-text">One look for <i>reHuman</i> that ties together its logo, speaker certificates and sponsor slide, plus photos of the day.</p></div>
+        </div>
+    </section>
+      </div>
+    </div>
+    <div class="cs-step">
+      <div class="cs-step-body">
 <section class="block-section" aria-labelledby="tx-made-h">
-      <div class="sec-head"><h2 class="sec-title" id="tx-made-h">What I made</h2><p class="label">reHuman · Sept 30, 2026</p></div>
+      <div class="sec-head"><h2 class="sec-title" id="tx-made-h">Gallery</h2><p class="label">reHuman · Sept 30, 2026</p></div>
       <div class="tx-steps">
         <div class="tx-block">
           <div class="tx-head"><span class="flow-n">1</span><h3>Logo</h3></div>
@@ -3315,16 +3458,6 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     </section>
       </div>
     </div>
-    <div class="cs-step">
-      <div class="cs-step-body">
-<section class="block-section" aria-labelledby="tx-ref-h">
-      <h2 class="sec-title" id="tx-ref-h">Outcome</h2>
-      <div class="ss-outcome vl-outcome">
-          <div class="ss-oc-col"><p class="ss-oc-tag">Outcome</p><p class="ss-oc-text">TEDxURochester drew 100+ attendees, my sponsor slide ran on the big screen and on TV screens around campus, and the five speakers received their certificates at the end of the event.</p></div>
-        </div>
-    </section>
-      </div>
-    </div>
     <a class="next" href="#izone"><span class="label">Next project</span><span class="next-title"><span class="nc">iZone</span> &rarr;</span></a>
   </article>
 
@@ -3365,7 +3498,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     <div class="cs-step">
       <div class="cs-step-body">
 <section class="block-section" aria-labelledby="iz-need-h">
-        <h2 class="sec-title" id="iz-need-h">How I work</h2>
+        <h2 class="sec-title" id="iz-need-h">The brief</h2>
         <div class="ss-outcome vl-outcome">
           <div class="ss-oc-col"><p class="ss-oc-tag">What iZone needed</p><p class="ss-oc-text">A consistent look with a personal style. I draw each graphic in Procreate, build it in Photoshop and publish it on iZone&rsquo;s Instagram.</p></div>
         </div>
@@ -3447,13 +3580,8 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <div class="ss-outcome vl-outcome">
           <div class="ss-oc-col"><p class="ss-oc-tag">What the club needed</p><p class="ss-oc-text">Branding that is clean and consistent, yet still on theme.</p></div>
         </div>
-      </section>
-      </div>
-    </div>
-    <div class="cs-step">
-      <div class="cs-step-body">
-<section class="block-section" aria-labelledby="rdh-brand-h">
-      <div class="sec-head"><h2 class="sec-title" id="rdh-brand-h">Color &amp; type</h2><p class="label">Purple-blue palette · Aileron</p></div>
+<div class="rdh-brief-brand" aria-labelledby="rdh-brand-h">
+      <div class="sec-head"><h3 class="sec-title" id="rdh-brand-h">Color &amp; type</h3><p class="label">Purple-blue palette · Aileron</p></div>
       <div class="brand-kit rdh-kit">
         <div class="brand-block">
           <p class="label">Color palette</p>
@@ -3478,7 +3606,8 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           </div>
         </div>
       </div>
-    </section>
+    </div>
+      </section>
       </div>
     </div>
     <div class="cs-step">
@@ -3633,6 +3762,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <p class="label">Product design &middot; Independent project &middot; In progress</p>
         <h1 class="cs-title">Perfume Bottle</h1>
       </header>
+<h2 class="cs8-h" id="pf-s1-h"><span class="cs8-n">01</span>Overview</h2>
       <div class="pf-top">
         <figure class="pf-fig"><button type="button" class="tx-zoom pf-zoom" style="--ar:1581/2035" data-full="img/perfume/sketches.jpg" data-cap="Research drawing &middot; Amouage Interlude Man, taken apart" aria-label="Enlarge: research drawing of the Amouage Interlude Man bottle"><img src="img/perfume/sketches.jpg" alt="My hand-drawn, grey-shaded study of the Amouage Interlude Man bottle, a rectangular bottle with a wide flared cap: the bottle from the front, from an angle, and taken apart into the cap with its sprayer tube and the empty glass body" width="1581" height="2035"></button><figcaption class="label">Research drawing &middot; Amouage Interlude Man</figcaption></figure>
         <div class="pf-side">
@@ -3649,25 +3779,20 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         </div>
       </div>
     </div>
-
-    <div class="cs-step">
-      <p class="label label-strong">Problem</p>
-      <div class="cs-step-body">
+<div class="cs8" id="pf-s2" aria-labelledby="pf-s2-h">
+<h2 class="cs8-h" id="pf-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
         <div class="pf-card pf-prob"><p class="pf-q">How might we design a perfume bottle that people with motion disabilities can hold and spray easily, without giving up a beautiful, original look?</p>
         <p>Most accessible bottles on the market solve for function but look clinical, and most beautiful bottles are hard to grip and press. We wanted one that does both.</p></div>
-      </div>
-    </div>
+</div>
 
-    <div class="cs-step">
-      <p class="label label-strong">Goals</p>
-      <div class="cs-step-body">
+<div class="cs8" id="pf-s3" aria-labelledby="pf-s3-h">
+<h2 class="cs8-h" id="pf-s3-h"><span class="cs8-n">03</span>The Solution</h2>
+<p class="cs8-p">We set three requirements for our bottle:</p>
         <ol class="pf-goals"><li><b>Accessible</b><span>Easy to grip, open and use with limited hand strength or motion.</span></li><li><b>Practical dispenser</b><span>A sprayer that takes little force and is easy to aim.</span></li><li><b>Original and recyclable</b><span>A shape people remember, made to be recycled.</span></li></ol>
-      </div>
-    </div>
+</div>
 
-    <div class="cs-step">
-      <p class="label label-strong">Process</p>
-      <div class="cs-step-body">
+<div class="cs8" id="pf-s4" aria-labelledby="pf-s4-h">
+<h2 class="cs8-h" id="pf-s4-h"><span class="cs8-n">04</span>Process</h2>
         <section class="block-section" aria-label="Research">
           <p class="label">Research</p>
           <div class="pf-card pf-note"><p>Before designing our own bottle, I drew bottles we admired to understand how they were built and why they worked.</p></div>
@@ -3679,34 +3804,33 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
           <div class="pf-ideas-row"><figure class="pf-photo"><button type="button" class="tx-zoom" data-full="img/perfume/ideas/design-ideas.jpg" data-cap="Some of our design ideas" aria-label="Enlarge: some of our design ideas"><img src="img/perfume/ideas/design-ideas.jpg" width="1350" height="1800" alt="Pencil sketches of perfume bottle ideas spread across several sheets of paper on a table: an hourglass bottle with butterfly wings and handwritten notes, bottles shaped like handbags with handles and buckles, and a sliding lock on the cap" loading="lazy"></button><figcaption>Some of our design ideas</figcaption></figure>
           <div class="pf-card pf-ideas-card"><p><b>Idea 1 &middot; Butterfly</b>An hourglass bottle with butterfly wings and finger grips at the waist. Its cap slides around the bottle to open it.</p><p><b>Idea 2 &middot; Handle</b>A wide, low bottle with an arched handle to carry and grip it. The handle lid lifts off to reveal the sprayer.</p><p><b>Idea 3 &middot; Buckle</b>A bag-like bottle with a buckle on the front and a wide flat top that is easy to press.</p></div></div>
         </section>
-        <section class="block-section" aria-label="Iterations">
-          <p class="label">Iterations</p>
-          
-        </section>
-<section class="block-section" aria-label="Final design">
-          <p class="label">Final design</p>
-          <p class="pf-soon">Our final bottle, modeled in Blender, is coming soon.</p>
-        </section>
-        <section class="block-section" aria-label="Final presentation">
-          <p class="label">Final presentation</p>
-          <p class="pf-soon">Our final presentation is coming soon.</p>
-        </section>
-      </div>
-    </div>
+</div>
 
-    <div class="cs-step">
-      <p class="label label-strong">Results</p>
-      <div class="cs-step-body">
-        
-      </div>
-    </div>
+<div class="cs8" id="pf-s5" aria-labelledby="pf-s5-h">
+<h2 class="cs8-h" id="pf-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
+<p class="pf-soon cs8-soon">Testing with users: coming soon.</p>
+</div>
 
-    <div class="cs-step">
-      <p class="label label-strong">Reflection</p>
-      <div class="cs-step-body">
-        
-      </div>
-    </div>
+<div class="cs8" id="pf-s6" aria-labelledby="pf-s6-h">
+<h2 class="cs8-h" id="pf-s6-h"><span class="cs8-n">06</span>Iteration</h2>
+<p class="pf-soon cs8-soon">Our Blender iterations: coming soon.</p>
+</div>
+
+<div class="cs8" id="pf-s7" aria-labelledby="pf-s7-h">
+<h2 class="cs8-h" id="pf-s7-h"><span class="cs8-n">07</span>Final Product</h2>
+<section class="block-section"><h3 class="sec-title ss-sub-h" style="margin-top:0">Final design</h3>
+<p class="pf-soon cs8-soon">Our final bottle, modeled in Blender, is coming soon.</p>
+</section>
+<section class="block-section"><h3 class="sec-title ss-sub-h" style="margin-top:0">Final presentation</h3>
+<p class="pf-soon cs8-soon">Our final presentation is coming soon.</p>
+</section>
+</div>
+
+<div class="cs8" id="pf-s8" aria-labelledby="pf-s8-h">
+<h2 class="cs8-h" id="pf-s8-h"><span class="cs8-n">08</span>Reflection</h2>
+<p class="pf-soon cs8-soon">What we learned: coming soon.</p>
+</div>
+
 
     <a class="next" href="#peaceland"><span class="label">Next project</span><span class="next-title">Peaceland &rarr;</span></a>
   </article>
@@ -3933,7 +4057,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
   };
 
   /* Case studies still waiting on Ana's full write-up */
-  const order = ['peaceland','soulshine','vals','izone','rochester-design-hub','girls-who-code'];
+  const order = ['peaceland','soulshine','vals','izone','rochester-design-hub','girls-who-code','howto'];
   const names = {peaceland:'Peaceland', soulshine:'Soulshine', vals:'VALS', izone:'iZone', 'rochester-design-hub':'Rochester Design Hub', 'girls-who-code':'Girls Who Code'};
   const keepCase = new Set(['izone']);
   const title = id => keepCase.has(id) ? `<span class="nc">${names[id]}</span>` : names[id];
@@ -3969,16 +4093,16 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
   window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(sizePad, 120); });
 
   /* Router: one view per bare #anchor */
-  const routes = ['professional','personal','about','peaceland','soulshine','vals','tedx','perfume','izone','rochester-design-hub','girls-who-code'];
+  const routes = ['professional','personal','about','peaceland','soulshine','vals','tedx','perfume','izone','rochester-design-hub','girls-who-code','howto'];
   const homeAnchors = ['work'];
-  const navOf = {peaceland:'work', soulshine:'work', vals:'work', tedx:'work', perfume:'work', 'peaceland-research':'work', professional:'work', izone:'work', 'rochester-design-hub':'work', 'girls-who-code':'work'};
+  const navOf = {peaceland:'work', soulshine:'work', vals:'work', tedx:'work', perfume:'work', 'peaceland-research':'work', professional:'work', izone:'work', 'rochester-design-hub':'work', 'girls-who-code':'work', howto:'work'};
   const aliases = {experience:'work', 'tedxurochester':'tedx', 'selected-work':'work', 'peaceland-research':'peaceland', play:'personal', 'promotional-material':'rochester-design-hub', 'university-organizations':'rochester-design-hub'};
   function setNav(key){
     document.querySelectorAll('.nav a, .hh-tabs a').forEach(a => {
       if (a.dataset.nav === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
   }
-  const PROJECTS = new Set(['peaceland','soulshine','vals','tedx','izone','rochester-design-hub','girls-who-code','perfume']);
+  const PROJECTS = new Set(['peaceland','soulshine','vals','tedx','izone','rochester-design-hub','girls-who-code','perfume','howto']);
   let baseView = 'professional';
   function route(){
     let r = location.hash.replace(/^#/, '') || 'professional';
@@ -4901,7 +5025,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 
   /* Project footer nav: previous / all work / next, as glass pills */
   (function(){
-    const order = ['peaceland','soulshine','vals','tedx','izone','rochester-design-hub','girls-who-code','perfume'];
+    const order = ['peaceland','vals','perfume','howto','soulshine','tedx','izone','rochester-design-hub','girls-who-code'];
     const name = k => { const c = document.querySelector('a.card[href="#' + k + '"] .card-pill'); return c ? c.childNodes[0].textContent.trim() : k; };
     order.forEach((k, i) => {
       const art = document.querySelector('article.view[data-view="' + k + '"]');
