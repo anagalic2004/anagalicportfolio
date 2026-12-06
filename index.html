@@ -2546,7 +2546,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .arb-cast{position:absolute;inset:0;pointer-events:none;opacity:0}
 .arb-l .arb-cast{background:linear-gradient(270deg,rgba(25,15,30,.42),rgba(25,15,30,0) var(--cw,40%))}
 .arb-r .arb-cast{background:linear-gradient(90deg,rgba(25,15,30,.42),rgba(25,15,30,0) var(--cw,40%))}
-.arb-leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;visibility:hidden;z-index:3;will-change:transform}
+.arb-leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;visibility:hidden;pointer-events:none;z-index:3;will-change:transform}
 .arb-leaf.go{visibility:visible}
 .arb-face{backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .arb-front{border-radius:0 4px 4px 0}
@@ -5195,36 +5195,38 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     const castL = box.querySelector('.arb-l .arb-cast'), castR = box.querySelector('.arb-r .arb-cast');
     const leaf = box.querySelector('.arb-leaf'), front = leaf.querySelector('.arb-front'), back = leaf.querySelector('.arb-back');
     const cnt = box.querySelector('.arb-count'), pv = box.querySelector('.arb-prev'), nx = box.querySelector('.arb-next');
-    let f = 0, anim = 0;
+    let f = 0, anim = 0, readyK = -1;
     const shownOf = x => Math.round(x);
     const render = () => {
       const k = Math.min(V - 2, Math.floor(f)), t = f - k;
       if (t < 0.001 || t > 0.999){
         const v = Math.round(f);
         paint(L, page(v, 'l')); paint(R, page(v, 'r'));
-        leaf.classList.remove('go'); castL.style.opacity = castR.style.opacity = 0;
+        leaf.classList.remove('go'); readyK = -1; castL.style.opacity = castR.style.opacity = 0;
       } else {
-        paint(L, page(k, 'l')); paint(R, page(k + 1, 'r'));
+        /* the turning page is shown first, matching what is already on screen; the pages under it
+           change only on the next frame, so nothing underneath can flash through */
         paint(front, page(k, 'r')); paint(back, page(k + 1, 'l'));
         const ang = -180 * t, c = Math.cos(Math.PI * t), sn = Math.sin(Math.PI * t);
-        /* a slight lift toward the reader while the page is up gives it weight */
-        leaf.style.transform = 'rotateY(' + ang.toFixed(2) + 'deg) translateZ(' + (sn * 6).toFixed(1) + 'px)';
+        leaf.style.transform = 'rotateY(' + ang.toFixed(2) + 'deg)';
+        if (readyK !== k){
+          if (!leaf.classList.contains('go') || readyK !== -2 - k){ leaf.classList.add('go'); readyK = -2 - k; requestAnimationFrame(() => { if (readyK === -2 - k){ readyK = k; render(); } }); }
+        } else { paint(L, page(k, 'l')); paint(R, page(k + 1, 'r')); }
         front.style.setProperty('--s', (sn * 0.95).toFixed(3)); back.style.setProperty('--s', (sn * 0.95).toFixed(3));
         /* the lifted page casts a shadow on whichever page lies under it */
         castR.style.opacity = t < .5 ? (sn * 0.9).toFixed(3) : 0; castR.style.setProperty('--cw', (12 + Math.max(0, c) * 90).toFixed(1) + '%');
         castL.style.opacity = t >= .5 ? (sn * 0.9).toFixed(3) : 0; castL.style.setProperty('--cw', (12 + Math.max(0, -c) * 90).toFixed(1) + '%');
-        leaf.classList.add('go');
       }
       const v = shownOf(f);
       box.classList.toggle('at-cover', f < 0.001); box.classList.toggle('at-back', f > V - 1.001);
       cnt.textContent = v === 0 ? 'Click the page, or use the arrows, to open the book' : v === V - 1 ? 'Back cover' : 'Pages ' + (2 * v - 1) + '–' + (2 * v);
       pv.disabled = f < 0.001; nx.disabled = f > V - 1.001;
     };
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    const ease = t => -(Math.cos(Math.PI * t) - 1) / 2;  /* sine in-out: the page lifts right away, glides, then settles */
     const animTo = (to, ms) => {
       cancelAnimationFrame(anim); to = Math.max(0, Math.min(V - 1, to));
       const from = f, d = to - from; if (!d){ render(); return; }
-      ms = ms || Math.min(1500, 950 + 120 * (Math.abs(d) - 1));
+      ms = ms || Math.min(1400, 850 + 120 * (Math.abs(d) - 1));
       const t0 = performance.now();
       const tick = now => { const p = Math.min(1, (now - t0) / ms); f = from + d * ease(p); render(); if (p < 1) anim = requestAnimationFrame(tick); else { f = to; render(); } };
       anim = requestAnimationFrame(tick);
