@@ -2533,16 +2533,36 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .tx-res{margin-top:16px;grid-template-columns:minmax(0,1fr)!important}
 .rdh-brief-brand{margin-top:clamp(28px,3.4vw,44px)}
 .rdh-brief-brand h3.sec-title{margin:0;text-transform:none!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;color:#4E545F!important}
-/* iZone Annual Report: page-through book + drawing grid */
-.arbook{margin:4px 0 clamp(20px,2.4vw,30px)}
-.arb-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px)}
-.arb-spread{display:flex;justify-content:center;max-width:900px;width:100%;aspect-ratio:1700/1100;filter:drop-shadow(0 22px 26px rgba(40,20,50,.22))}
-.arb-spread img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;cursor:zoom-in;border-radius:3px}
-.arb-spread img:only-child{max-width:100%}
-.arb-nav{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.95);font-size:18px;color:#2A2D33;cursor:pointer;background:rgba(255,255,255,.85);box-shadow:0 8px 20px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);transition:transform .2s,opacity .2s}
+/* iZone Annual Report: open-book mockup whose pages turn as you scroll */
+.arbook{margin:6px 0 clamp(24px,3vw,40px)}
+.arb-track{position:relative}
+.arb-sticky{position:sticky;top:0;padding:10px 0 4px}
+.arb-book{position:relative;width:min(100%,880px);margin:0 auto;aspect-ratio:17/11;perspective:2400px}
+.arb-half{position:absolute;top:0;bottom:0;width:50%}
+.arb-l{left:0}.arb-r{right:0}
+.arb-pg,.arb-face{position:absolute;inset:0;background-repeat:no-repeat;background-color:#fff}
+.arb-pg:not([style*="url"]){display:none}
+.arb-l .arb-pg{border-radius:4px 1px 1px 4px;box-shadow:-1px 1px 0 #fbfaf8,-2px 2px 0 #e4e0da,-3px 3px 0 #fbfaf8,-4px 4px 0 #ddd8d1,-5px 5px 0 #fbfaf8,-6px 6px 0 #d6d0c8,-14px 26px 34px -14px rgba(40,25,45,.42)}
+.arb-r .arb-pg{border-radius:1px 4px 4px 1px;box-shadow:1px 1px 0 #fbfaf8,2px 2px 0 #e4e0da,3px 3px 0 #fbfaf8,4px 4px 0 #ddd8d1,5px 5px 0 #fbfaf8,6px 6px 0 #d6d0c8,14px 26px 34px -14px rgba(40,25,45,.42)}
+.arb-pg::after,.arb-face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.arb-l .arb-pg::after,.arb-back::after{background:linear-gradient(270deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(255,255,255,.18))}
+.arb-r .arb-pg::after,.arb-front::after{background:linear-gradient(90deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(255,255,255,.18))}
+.arb-pg.solo::after,.arb-face.solo::after{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 4%)}
+.arb-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;visibility:hidden;z-index:3}
+.arb-leaf.go{visibility:visible}
+.arb-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.arb-back{transform:rotateY(180deg)}
+.arb-leaf.fwd{left:50%;transform-origin:0 50%}.arb-leaf.bwd{left:0;transform-origin:100% 50%}
+.arb-leaf.fwd .arb-front{border-radius:1px 4px 4px 1px}.arb-leaf.fwd .arb-back{border-radius:4px 1px 1px 4px}
+.arb-leaf.bwd .arb-front{border-radius:4px 1px 1px 4px}.arb-leaf.bwd .arb-back{border-radius:1px 4px 4px 1px}
+.arb-leaf.bwd .arb-front::after{background:linear-gradient(270deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%)}
+.arb-leaf.bwd .arb-back::after{background:linear-gradient(90deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%)}
+.arb-book{cursor:zoom-in}
+.arb-ui{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.arb-nav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.95);font-size:17px;color:#2A2D33;cursor:pointer;background:rgba(255,255,255,.88);box-shadow:0 8px 20px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);transition:transform .2s,opacity .2s}
 .arb-nav:hover{transform:translateY(-2px)}.arb-nav[disabled]{opacity:.3;cursor:default;transform:none}
-.arb-count{margin:14px 0 0;text-align:center;font-size:13px;color:#8A9099}
-@media (max-width:640px){.arb-stage{flex-wrap:wrap}.arb-spread{order:-1;flex-basis:100%}.arb-nav{width:38px;height:38px;font-size:15px}}
+.arb-count{margin:0;min-width:15em;text-align:center;font-size:13px;color:#8A9099}
+@media (max-width:640px){.arb-count{min-width:0}.arb-l .arb-pg,.arb-r .arb-pg{box-shadow:none}}
 .iz-ar-draws{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 .iz-ar-draws .izg-item{margin:0}
 @media (max-width:760px){.iz-ar-draws{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -3548,9 +3568,15 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         </div>
         <div class="izg-group izg-row-ar"><p class="izg-gt">Annual Report 2025 – 2026</p>
           <p class="iz-ar-note">I designed iZone&rsquo;s 2025–2026 Annual Report with Yuting Pu and Joydin Bishop. I drew its illustrations in Procreate, including the mascot, and built the backgrounds around them. Flip through the finished book below.</p>
-          <div class="arbook" aria-roledescription="page viewer" aria-label="iZone Annual Report 2025–2026">
-            <div class="arb-stage"><button type="button" class="arb-nav arb-prev" aria-label="Previous pages">&larr;</button><div class="arb-spread" aria-live="polite"></div><button type="button" class="arb-nav arb-next" aria-label="Next pages">&rarr;</button></div>
-            <p class="arb-count"></p>
+          <div class="arbook" aria-roledescription="book" aria-label="iZone Annual Report 2025–2026. Scroll, or use the arrows, to turn the pages.">
+            <div class="arb-track"><div class="arb-sticky">
+              <div class="arb-book">
+                <div class="arb-half arb-l"><div class="arb-pg"></div></div>
+                <div class="arb-half arb-r"><div class="arb-pg"></div></div>
+                <div class="arb-leaf"><div class="arb-face arb-front"></div><div class="arb-face arb-back"></div></div>
+              </div>
+              <div class="arb-ui"><button type="button" class="arb-nav arb-prev" aria-label="Previous pages">&larr;</button><p class="arb-count" aria-live="polite"></p><button type="button" class="arb-nav arb-next" aria-label="Next pages">&rarr;</button></div>
+            </div></div>
           </div>
           <div class="izg-row izg-main"><figure class="izg-item izg-wide"><button type="button" class="tx-zoom" data-full="img/izone/more/rocket.jpg" data-cap="Rocket background" aria-label="Enlarge: Rocket background"><img src="img/izone/more/rocket.jpg" width="2000" height="1294" alt="A background of light blue textured paper with torn white paper clouds and a hand-drawn red and white rocket taking off on a dashed line" loading="lazy"></button><figcaption><b>Rocket background</b><span>Background · Photoshop</span></figcaption></figure><figure class="izg-item izg-wide"><button type="button" class="tx-zoom" data-full="img/izone/more/template.jpg" data-cap="Photo template" aria-label="Enlarge: Photo template"><img src="img/izone/more/template.jpg" width="2000" height="1294" alt="A yellow background with an empty instant-photo frame on the left and the iZone UFO flying over torn white paper" loading="lazy"></button><figcaption><b>Photo template</b><span>Template · Photoshop</span></figcaption></figure></div>
           <div class="izg-row izg-draws iz-ar-draws"><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-rocket.jpg" data-cap="The rocket" aria-label="Enlarge: The rocket"><img src="img/izone/ar/draw-rocket.jpg" width="498" height="900" alt="Hand-drawn red and white rocket with a round window and orange flames" loading="lazy"></button><figcaption><b>The rocket</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-ufo.jpg" data-cap="iZone UFO" aria-label="Enlarge: iZone UFO"><img src="img/izone/ar/draw-ufo.jpg" width="1508" height="900" alt="Hand-drawn green alien in a grey flying saucer with colored lights and an iZone sign" loading="lazy"></button><figcaption><b>iZone UFO</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-moon.jpg" data-cap="The moon" aria-label="Enlarge: The moon"><img src="img/izone/ar/draw-moon.jpg" width="904" height="900" alt="Hand-drawn grey moon covered in craters" loading="lazy"></button><figcaption><b>The moon</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-cosmo-sign.jpg" data-cap="iZone sign" aria-label="Enlarge: iZone sign"><img src="img/izone/ar/draw-cosmo-sign.jpg" width="747" height="534" alt="Hand-drawn brown mascot with rosy cheeks peeking over a white sign that says iZone" loading="lazy"></button><figcaption><b>iZone sign</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-cosmo-chef.jpg" data-cap="Cosmo the chef" aria-label="Enlarge: Cosmo the chef"><img src="img/izone/ar/draw-cosmo-chef.jpg" width="673" height="900" alt="Hand-drawn brown mascot with a buck tooth wearing a tall white chef&rsquo;s hat" loading="lazy"></button><figcaption><b>Cosmo the chef</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-cosmo-spyglass.jpg" data-cap="Looking ahead" aria-label="Enlarge: Looking ahead"><img src="img/izone/ar/draw-cosmo-spyglass.jpg" width="511" height="900" alt="Hand-drawn brown mascot standing and looking through a yellow spyglass" loading="lazy"></button><figcaption><b>Looking ahead</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-cosmo-planet.jpg" data-cap="On top of the world" aria-label="Enlarge: On top of the world"><img src="img/izone/ar/draw-cosmo-planet.jpg" width="626" height="900" alt="Hand-drawn brown mascot standing on the globe, looking through a striped spyglass" loading="lazy"></button><figcaption><b>On top of the world</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-cosmo-plane.jpg" data-cap="iZone airplane" aria-label="Enlarge: iZone airplane"><img src="img/izone/ar/draw-cosmo-plane.jpg" width="1269" height="813" alt="Hand-drawn brown mascot in a red and white scarf flying a white and blue iZone airplane" loading="lazy"></button><figcaption><b>iZone airplane</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-trophy.jpg" data-cap="Make It Happen trophy" aria-label="Enlarge: Make It Happen trophy"><img src="img/izone/ar/draw-trophy.jpg" width="785" height="900" alt="Hand-drawn gold trophy with sparkles around it" loading="lazy"></button><figcaption><b>Make It Happen trophy</b><span>Procreate</span></figcaption></figure><figure class="izg-item izg-draw"><button type="button" class="tx-zoom" data-full="img/izone/ar/draw-stars.jpg" data-cap="Stars" aria-label="Enlarge: Stars"><img src="img/izone/ar/draw-stars.jpg" width="1113" height="885" alt="Two hand-drawn yellow stars with orange outlines" loading="lazy"></button><figcaption><b>Stars</b><span>Procreate</span></figcaption></figure></div>
@@ -5133,27 +5159,76 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     strip.addEventListener('scroll', () => { if (hover || performance.now() < holdUntil) pos = strip.scrollLeft; }, { passive: true });
     paint(); requestAnimationFrame(tick);
   })();
-  /* iZone Annual Report: flip through the book a spread at a time */
+  /* iZone Annual Report: an open book whose pages turn as the page scrolls */
   (function(){
     const box = document.querySelector('.arbook'); if (!box) return;
     const N = 32, src = n => 'img/izone/ar/book/p-' + String(n).padStart(2, '0') + '.webp';
-    const views = () => Array.from({length: N}, (_, i) => [i + 1]);
-    let V = views(), i = 0;
-    const sp = box.querySelector('.arb-spread'), cnt = box.querySelector('.arb-count'), pv = box.querySelector('.arb-prev'), nx = box.querySelector('.arb-next');
-    const draw = () => {
-      const pg = V[i];
-      sp.innerHTML = pg.map(n => '<img src="' + src(n) + '" alt="Annual Report, ' + (n === 1 ? 'cover' : n === N ? 'back cover' : 'spread ' + n) + '" loading="lazy">').join('');
-      sp.querySelectorAll('img').forEach(im => im.addEventListener('click', () => openLb(im.src, im.alt, 'iZone Annual Report 2025–2026', im)));
-      cnt.textContent = (pg[0] === 1 ? 'Cover' : pg[0] === N ? 'Back cover' : 'Spread ' + (pg[0] - 1) + ' of ' + (N - 2)) + ' · use the arrows to turn the page';
-      pv.disabled = i === 0; nx.disabled = i === V.length - 1;
-      [V[i - 1], V[i + 1]].forEach(a => a && a.forEach(n => { new Image().src = src(n); }));
+    /* view 0 = front cover on the right, views 1..30 = spreads, view 31 = back cover on the left */
+    const V = N;
+    const page = (v, side) => {
+      if (v === 0) return side === 'r' ? {n: 1, solo: true} : null;
+      if (v === V - 1) return side === 'l' ? {n: N, solo: true} : null;
+      return {n: v + 1, side};
     };
-    const go = d => { i = Math.max(0, Math.min(V.length - 1, i + d)); draw(); };
-    pv.addEventListener('click', () => go(-1)); nx.addEventListener('click', () => go(1));
-    box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
-    let sx = null; sp.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, {passive: true});
-    sp.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); sx = null; });
-    draw();
+    const paint = (el, pg) => {
+      if (!pg){ el.removeAttribute('style'); el.classList.remove('solo'); return; }
+      el.style.backgroundImage = 'url("' + src(pg.n) + '")';
+      el.style.backgroundSize = pg.solo ? '100% 100%' : '200% 100%';
+      el.style.backgroundPosition = pg.solo ? '0 0' : (pg.side === 'l' ? '0 0' : '100% 0');
+      el.classList.toggle('solo', !!pg.solo);
+    };
+    const track = box.querySelector('.arb-track'), sticky = box.querySelector('.arb-sticky'), book = box.querySelector('.arb-book');
+    const L = box.querySelector('.arb-l .arb-pg'), R = box.querySelector('.arb-r .arb-pg');
+    const leaf = box.querySelector('.arb-leaf'), front = leaf.querySelector('.arb-front'), back = leaf.querySelector('.arb-back');
+    const cnt = box.querySelector('.arb-count'), pv = box.querySelector('.arb-prev'), nx = box.querySelector('.arb-next');
+    let cur = 0, target = 0, busy = false;
+    const label = () => {
+      cnt.textContent = cur === 0 ? 'Cover · scroll to open the book' : cur === V - 1 ? 'Back cover' : 'Pages ' + (2 * cur - 1) + '–' + (2 * cur);
+      pv.disabled = cur === 0; nx.disabled = cur === V - 1;
+    };
+    const show = v => { paint(L, page(v, 'l')); paint(R, page(v, 'r')); cur = v; label(); };
+    const preload = v => [v - 1, v + 1, v + 2].forEach(k => { if (k > 0 && k < V - 1) new Image().src = src(k + 1); });
+    const step = () => {
+      if (busy || cur === target) return;
+      const dir = target > cur ? 1 : -1, nxt = cur + dir, left = Math.abs(target - cur);
+      const ms = left > 4 ? 260 : left > 1 ? 420 : 760;
+      busy = true;
+      leaf.className = 'arb-leaf go ' + (dir > 0 ? 'fwd' : 'bwd');
+      leaf.style.transition = 'none'; leaf.style.transform = 'rotateY(0deg)';
+      if (dir > 0){ paint(front, page(cur, 'r')); paint(back, page(nxt, 'l')); paint(R, page(nxt, 'r')); }
+      else { paint(front, page(cur, 'l')); paint(back, page(nxt, 'r')); paint(L, page(nxt, 'l')); }
+      void leaf.offsetWidth;
+      leaf.style.transition = 'transform ' + ms + 'ms cubic-bezier(.45,.05,.3,1)';
+      leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)';
+      setTimeout(() => { show(nxt); leaf.className = 'arb-leaf'; busy = false; preload(nxt); step(); }, ms);
+    };
+    /* scroll position decides the spread */
+    const scroller = () => box.closest('.is-proj') || null;
+    const per = () => Math.max(90, innerHeight * 0.16);
+    const size = () => {
+      const sc = scroller(), pad = sc ? parseFloat(getComputedStyle(sc).paddingTop) || 0 : 0, vh = sc ? sc.clientHeight : innerHeight;
+      sticky.style.top = Math.round(Math.max(8, (vh - sticky.offsetHeight) / 2) - pad) + 'px';
+      track.style.height = (sticky.offsetHeight + (V - 1) * per()) + 'px';
+    };
+    const offset = () => sticky.getBoundingClientRect().top - track.getBoundingClientRect().top;
+    const fromScroll = () => {
+      const p = Math.max(0, Math.min(1, offset() / Math.max(1, track.offsetHeight - sticky.offsetHeight)));
+      const t = Math.round(p * (V - 1));
+      if (t !== target){ target = t; step(); }
+    };
+    const goTo = v => {
+      v = Math.max(0, Math.min(V - 1, v));
+      const want = v * per() - offset() + 2, sc = scroller();
+      target = v; step();
+      (sc || window).scrollBy({top: want, behavior: 'smooth'});
+    };
+    pv.addEventListener('click', () => goTo(target - 1)); nx.addEventListener('click', () => goTo(target + 1));
+    box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(target + 1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(target - 1); } });
+    book.addEventListener('click', () => { const n = cur === 0 ? 1 : cur === V - 1 ? N : cur + 1; openLb(src(n), 'iZone Annual Report 2025–2026', 'iZone Annual Report 2025–2026', book); });
+    document.addEventListener('scroll', fromScroll, {passive: true, capture: true});
+    addEventListener('resize', () => { size(); fromScroll(); });
+    addEventListener('hashchange', () => setTimeout(() => { size(); fromScroll(); }, 120));
+    show(0); preload(0); size(); fromScroll();
   })();
 })();
 </script>
