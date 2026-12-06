@@ -2548,7 +2548,8 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .arb-l .arb-pg::after,.arb-back::after{background:linear-gradient(270deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(255,255,255,.18))}
 .arb-r .arb-pg::after,.arb-front::after{background:linear-gradient(90deg,rgba(30,20,30,.26),rgba(30,20,30,.08) 4%,rgba(255,255,255,0) 12%,rgba(255,255,255,0) 88%,rgba(255,255,255,.18))}
 .arb-pg.solo::after,.arb-face.solo::after{background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(0,0,0,0) 4%)}
-.arb-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;visibility:hidden;z-index:3}
+.arb-leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;visibility:hidden;z-index:3;will-change:transform}
+.arb-face::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(20,10,25,var(--sh,0));border-radius:inherit}
 .arb-leaf.go{visibility:visible}
 .arb-face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .arb-back{transform:rotateY(180deg)}
@@ -5159,76 +5160,74 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     strip.addEventListener('scroll', () => { if (hover || performance.now() < holdUntil) pos = strip.scrollLeft; }, { passive: true });
     paint(); requestAnimationFrame(tick);
   })();
-  /* iZone Annual Report: an open book whose pages turn as the page scrolls */
+  /* iZone Annual Report: an open book. The scroll position itself turns the page, so it follows the hand smoothly */
   (function(){
     const box = document.querySelector('.arbook'); if (!box) return;
-    const N = 32, src = n => 'img/izone/ar/book/p-' + String(n).padStart(2, '0') + '.webp';
-    /* view 0 = front cover on the right, views 1..30 = spreads, view 31 = back cover on the left */
-    const V = N;
+    const N = 32, V = N, src = n => 'img/izone/ar/book/p-' + String(n).padStart(2, '0') + '.webp';
+    /* view 0 = cover on the right, 1..30 = spreads, 31 = back cover on the left */
     const page = (v, side) => {
-      if (v === 0) return side === 'r' ? {n: 1, solo: true} : null;
-      if (v === V - 1) return side === 'l' ? {n: N, solo: true} : null;
+      if (v <= 0) return side === 'r' ? {n: 1, solo: true} : null;
+      if (v >= V - 1) return side === 'l' ? {n: N, solo: true} : null;
       return {n: v + 1, side};
     };
+    const key = pg => pg ? pg.n + (pg.solo ? 's' : pg.side) : '';
     const paint = (el, pg) => {
+      const k = key(pg); if (el.dataset.k === k) return; el.dataset.k = k;
       if (!pg){ el.removeAttribute('style'); el.classList.remove('solo'); return; }
       el.style.backgroundImage = 'url("' + src(pg.n) + '")';
       el.style.backgroundSize = pg.solo ? '100% 100%' : '200% 100%';
-      el.style.backgroundPosition = pg.solo ? '0 0' : (pg.side === 'l' ? '0 0' : '100% 0');
+      el.style.backgroundPosition = pg.solo || pg.side === 'l' ? '0 0' : '100% 0';
       el.classList.toggle('solo', !!pg.solo);
     };
     const track = box.querySelector('.arb-track'), sticky = box.querySelector('.arb-sticky'), book = box.querySelector('.arb-book');
     const L = box.querySelector('.arb-l .arb-pg'), R = box.querySelector('.arb-r .arb-pg');
     const leaf = box.querySelector('.arb-leaf'), front = leaf.querySelector('.arb-front'), back = leaf.querySelector('.arb-back');
     const cnt = box.querySelector('.arb-count'), pv = box.querySelector('.arb-prev'), nx = box.querySelector('.arb-next');
-    let cur = 0, target = 0, busy = false;
-    const label = () => {
-      cnt.textContent = cur === 0 ? 'Cover · scroll to open the book' : cur === V - 1 ? 'Back cover' : 'Pages ' + (2 * cur - 1) + '–' + (2 * cur);
-      pv.disabled = cur === 0; nx.disabled = cur === V - 1;
-    };
-    const show = v => { paint(L, page(v, 'l')); paint(R, page(v, 'r')); cur = v; label(); };
-    const preload = v => [v - 1, v + 1, v + 2].forEach(k => { if (k > 0 && k < V - 1) new Image().src = src(k + 1); });
-    const step = () => {
-      if (busy || cur === target) return;
-      const dir = target > cur ? 1 : -1, nxt = cur + dir, left = Math.abs(target - cur);
-      const ms = left > 4 ? 260 : left > 1 ? 420 : 760;
-      busy = true;
-      leaf.className = 'arb-leaf go ' + (dir > 0 ? 'fwd' : 'bwd');
-      leaf.style.transition = 'none'; leaf.style.transform = 'rotateY(0deg)';
-      if (dir > 0){ paint(front, page(cur, 'r')); paint(back, page(nxt, 'l')); paint(R, page(nxt, 'r')); }
-      else { paint(front, page(cur, 'l')); paint(back, page(nxt, 'r')); paint(L, page(nxt, 'l')); }
-      void leaf.offsetWidth;
-      leaf.style.transition = 'transform ' + ms + 'ms cubic-bezier(.45,.05,.3,1)';
-      leaf.style.transform = 'rotateY(' + (dir > 0 ? -180 : 180) + 'deg)';
-      setTimeout(() => { show(nxt); leaf.className = 'arb-leaf'; busy = false; preload(nxt); step(); }, ms);
-    };
-    /* scroll position decides the spread */
+    leaf.className = 'arb-leaf fwd';
     const scroller = () => box.closest('.is-proj') || null;
-    const per = () => Math.max(90, innerHeight * 0.16);
+    const per = () => Math.max(140, innerHeight * 0.24);
     const size = () => {
       const sc = scroller(), pad = sc ? parseFloat(getComputedStyle(sc).paddingTop) || 0 : 0, vh = sc ? sc.clientHeight : innerHeight;
       sticky.style.top = Math.round(Math.max(8, (vh - sticky.offsetHeight) / 2) - pad) + 'px';
-      track.style.height = (sticky.offsetHeight + (V - 1) * per()) + 'px';
+      track.style.height = Math.round(sticky.offsetHeight + (V - 1) * per()) + 'px';
     };
     const offset = () => sticky.getBoundingClientRect().top - track.getBoundingClientRect().top;
-    const fromScroll = () => {
-      const p = Math.max(0, Math.min(1, offset() / Math.max(1, track.offsetHeight - sticky.offsetHeight)));
-      const t = Math.round(p * (V - 1));
-      if (t !== target){ target = t; step(); }
+    const ease = t => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    let shown = -1, lastLabel = '';
+    const render = () => {
+      const f = Math.max(0, Math.min(V - 1, offset() / per()));
+      const k = Math.min(V - 2, Math.floor(f));
+      const t = Math.max(0, Math.min(1, (f - k - 0.2) / 0.6));  /* pages lie flat at the start and end of each step */
+      if (t <= 0 || t >= 1){
+        const v = t >= 1 ? k + 1 : k;
+        paint(L, page(v, 'l')); paint(R, page(v, 'r'));
+        leaf.classList.remove('go'); shown = v;
+      } else {
+        paint(L, page(k, 'l')); paint(R, page(k + 1, 'r'));
+        paint(front, page(k, 'r')); paint(back, page(k + 1, 'l'));
+        const e = ease(t);
+        leaf.style.transform = 'rotateY(' + (-180 * e).toFixed(2) + 'deg)';
+        leaf.style.setProperty('--sh', (Math.sin(Math.PI * e) * 0.22).toFixed(3));
+        leaf.classList.add('go'); shown = e < .5 ? k : k + 1;
+      }
+      const lab = shown === 0 ? 'Cover · scroll to open the book' : shown === V - 1 ? 'Back cover' : 'Pages ' + (2 * shown - 1) + '–' + (2 * shown);
+      if (lab !== lastLabel){ cnt.textContent = lastLabel = lab; pv.disabled = shown === 0; nx.disabled = shown === V - 1; }
     };
+    let raf = 0; const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); };
     const goTo = v => {
       v = Math.max(0, Math.min(V - 1, v));
-      const want = v * per() - offset() + 2, sc = scroller();
-      target = v; step();
-      (sc || window).scrollBy({top: want, behavior: 'smooth'});
+      const sc = scroller(); (sc || window).scrollBy({top: v * per() - offset() + 1, behavior: 'smooth'});
     };
-    pv.addEventListener('click', () => goTo(target - 1)); nx.addEventListener('click', () => goTo(target + 1));
-    box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(target + 1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(target - 1); } });
-    book.addEventListener('click', () => { const n = cur === 0 ? 1 : cur === V - 1 ? N : cur + 1; openLb(src(n), 'iZone Annual Report 2025–2026', 'iZone Annual Report 2025–2026', book); });
-    document.addEventListener('scroll', fromScroll, {passive: true, capture: true});
-    addEventListener('resize', () => { size(); fromScroll(); });
-    addEventListener('hashchange', () => setTimeout(() => { size(); fromScroll(); }, 120));
-    show(0); preload(0); size(); fromScroll();
+    pv.addEventListener('click', () => goTo(shown - 1)); nx.addEventListener('click', () => goTo(shown + 1));
+    box.tabIndex = 0; box.addEventListener('keydown', e => { if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(shown + 1); } if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(shown - 1); } });
+    book.addEventListener('click', () => { const n = shown <= 0 ? 1 : shown >= V - 1 ? N : shown + 1; openLb(src(n), 'iZone Annual Report 2025–2026', 'iZone Annual Report 2025–2026', book); });
+    /* load every page once the book is near, so turning never shows a blank page */
+    let loaded = false; const loadAll = () => { if (loaded) return; loaded = true; for (let n = 1; n <= N; n++){ const im = new Image(); im.src = src(n); if (im.decode) im.decode().catch(() => {}); } };
+    if ('IntersectionObserver' in window){ const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ loadAll(); io.disconnect(); } }, {rootMargin: '600px'}); io.observe(box); } else loadAll();
+    document.addEventListener('scroll', queue, {passive: true, capture: true});
+    addEventListener('resize', () => { size(); queue(); });
+    addEventListener('hashchange', () => setTimeout(() => { size(); queue(); }, 120));
+    size(); render();
   })();
 })();
 </script>
