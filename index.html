@@ -2588,7 +2588,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .pf-needs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font-size:14px;color:#7A808A}
 .pf-needs b{padding:6px 14px;border-radius:999px;font-weight:500;color:#3A2A3C;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(246,238,248,.65));box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(120,80,130,.12),0 8px 16px -12px rgba(150,70,150,.4)}
 .pf-src{margin:0;font-size:12.5px;color:#9AA0A8}
-.pf-design{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:clamp(18px,2.4vw,30px)}
+.pf-design{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:clamp(18px,2.4vw,30px)}
 .pf-design figure{margin:0}.pf-design .tx-zoom{border:0;background:none;aspect-ratio:var(--ar);width:100%}.pf-design img{width:100%;height:100%;object-fit:contain}
 .pf-design .pf-card p + p{margin-top:10px}
 .pf-dn{font-size:12px!important;font-weight:600!important;letter-spacing:.06em;color:#9A5A8E!important}
@@ -2602,6 +2602,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 /* Perfume: images sit straight on the page */
 [data-view="perfume"] .tx-zoom.bare,[data-view="perfume"] .pf-hero .tx-zoom,[data-view="perfume"] .pf-wide .tx-zoom,[data-view="perfume"] .pf-design .tx-zoom{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
 [data-view="perfume"] .tx-zoom.bare img{background:transparent!important}
+.pf-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-feat-h{grid-column:1/-1;margin:0 0 2px;display:flex;flex-direction:column;gap:4px;font-size:18px;font-weight:600;color:#2A2D33}
+.pf-feat-h span{font-size:12px;font-weight:600;letter-spacing:.06em;color:#9A5A8E}
+.pf-feat{padding:16px 18px!important}
+.pf-feat b{display:block;margin-bottom:4px}
+@media (max-width:700px){.pf-feats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -3853,8 +3859,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <figure class="pf-fig pf-hero"><button type="button" class="tx-zoom bare" style="--ar:983/652" data-full="img/perfume/bottles.webp" data-cap="Margie &middot; the Downward Flower and the Handbag, modeled in Blender" aria-label="Enlarge: our two bottle designs"><img src="img/perfume/bottles.webp" width="983" height="652" alt="Our two perfume bottles modeled in Blender: a pink flower-shaped bottle with a green leaf cap, and a pink handbag-shaped bottle with a brown lid and handle"></button><figcaption class="label">Margie &middot; our two bottles, modeled in Blender</figcaption></figure>
         <div class="pf-side">
           <div class="pf-card pf-intro"><p class="lede">A perfume bottle designed for people with motion disabilities: easy to hold and spray, and still beautiful.</p>
-          <p class="kit-note">Case study in progress &middot; more coming soon.</p>
-          <p>An independent project with three teammates. We weren&rsquo;t satisfied with the accessible options on the market, so we set out to design a bottle that is accessible, practical and original. We focused on the physical design of the bottle, not the scent.</p></div>
+          <p>An independent project with three teammates, focused on the bottle itself, not the scent.</p></div>
           <dl class="meta">
             <div><dt class="label">Role</dt><dd>Team Lead, Product Designer, Graphic Designer</dd></div>
             <div><dt class="label">What I did</dt><dd>Research, paper sketches, digital drawings, 3D design</dd></div>
@@ -3910,10 +3915,10 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
         <section class="block-section" aria-label="Two designs">
           <p class="label">Two designs to develop</p>
           <p class="cs8-p">From our sketches we chose two ideas and drew each one in Procreate, taken apart and put together.</p>
-          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1055/673" data-full="img/perfume/flower.webp" data-cap="Design 01 &middot; The Downward Flower" aria-label="Enlarge: The Downward Flower"><img src="img/perfume/flower.webp" width="1055" height="673" alt="The Downward Flower: the bottle drawn taken apart in grey, the cap and inner bottle, and the finished pink petal-shaped bottle with a leaf cap" loading="lazy"></button></figure>
-            <div class="pf-card"><p class="pf-dn">Design 01</p><p><b>The Downward Flower</b></p><p><b>Push-down cap</b>Press the flat cap down to spray. No twisting and no force needed.</p><p><b>Stable base</b>Inside the petals, a narrow bottle widens at the bottom so it doesn&rsquo;t tip over.</p><p><b>Petals</b>A unique, memorable look that also adds stability.</p><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div>
-          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1045/514" data-full="img/perfume/handbag.webp" data-cap="Design 02 &middot; The Handbag" aria-label="Enlarge: The Handbag"><img src="img/perfume/handbag.webp" width="1045" height="514" alt="The Handbag: the lid and inner body drawn taken apart, and the finished pink handbag-shaped bottle with a brown lid and handle" loading="lazy"></button></figure>
-            <div class="pf-card"><p class="pf-dn">Design 02</p><p><b>The Handbag</b></p><p><b>Push-down cap</b>Press the lid down to spray. No force needed.</p><p><b>Handle</b>Easy to grip, lift and carry.</p><p><b>Sustainable body</b>The inner body sits under the design, in a sustainable material.</p><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div>
+          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1071/689" data-full="img/perfume/flower.webp" data-cap="Design 01 &middot; The Downward Flower" aria-label="Enlarge: The Downward Flower"><img src="img/perfume/flower.webp" width="1071" height="689" alt="The Downward Flower: the bottle drawn taken apart in grey, the cap and inner bottle, and the finished pink petal-shaped bottle with a leaf cap" loading="lazy"></button></figure>
+            <div class="pf-feats"><p class="pf-feat-h"><span>Design 01</span>The Downward Flower</p><div class="pf-card pf-feat"><p><b>Push-down cap</b>Press the flat cap down to spray. No twisting and no force needed.</p></div><div class="pf-card pf-feat"><p><b>Stable base</b>Inside the petals, a narrow bottle widens at the bottom so it doesn&rsquo;t tip over.</p></div><div class="pf-card pf-feat"><p><b>Petals</b>A unique, memorable look that also adds stability.</p></div><div class="pf-card pf-feat"><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div></div>
+          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1060/540" data-full="img/perfume/handbag.webp" data-cap="Design 02 &middot; The Handbag" aria-label="Enlarge: The Handbag"><img src="img/perfume/handbag.webp" width="1060" height="540" alt="The Handbag: the lid and inner body drawn taken apart, and the finished pink handbag-shaped bottle with a brown lid and handle" loading="lazy"></button></figure>
+            <div class="pf-feats"><p class="pf-feat-h"><span>Design 02</span>The Handbag</p><div class="pf-card pf-feat"><p><b>Push-down cap</b>Press the lid down to spray. No force needed.</p></div><div class="pf-card pf-feat"><p><b>Handle</b>Easy to grip, lift and carry.</p></div><div class="pf-card pf-feat"><p><b>Sustainable body</b>The inner body sits under the design, in a sustainable material.</p></div><div class="pf-card pf-feat"><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div></div>
         </section>
 </div>
 
