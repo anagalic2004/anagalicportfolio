@@ -2577,6 +2577,28 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .arb-mine button{position:relative;isolation:isolate;height:34px;padding:0 16px;border-radius:999px;font:inherit;font-size:13.5px;font-weight:500;color:#3A2A3C;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(246,238,248,.65));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 1px #fff,inset 0 -6px 10px -6px rgba(214,150,214,.4),0 8px 16px -12px rgba(150,70,150,.4),0 0 0 1px rgba(120,80,130,.12);transition:transform .2s}
 .arb-mine button:hover{transform:translateY(-2px)}
 .arb-mine button.on{color:#fff;background:radial-gradient(120% 70% at 50% 120%,rgba(255,120,220,.8),rgba(255,120,220,0) 60%),radial-gradient(60% 80% at 50% 35%,#3A0E33,#5A1650 70%,#7A2468);box-shadow:0 10px 18px -10px rgba(122,36,104,.6),0 0 0 1px rgba(90,22,80,.3)}
+/* Perfume: Margie presentation content */
+.pf-hero .tx-zoom{border:0;background:none;aspect-ratio:var(--ar)}
+.pf-hero img{width:100%;height:100%;object-fit:contain}
+.pf-wide{margin:0 0 14px}.pf-wide .tx-zoom{border:0;background:none;aspect-ratio:var(--ar);width:100%}.pf-wide img{width:100%;height:100%;object-fit:contain}
+.pf-final{max-width:640px}
+.pf-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pf-two b,.pf-design b{display:block}
+.pf-stats{margin:0 0 14px!important}
+.pf-needs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font-size:14px;color:#7A808A}
+.pf-needs b{padding:6px 14px;border-radius:999px;font-weight:500;color:#3A2A3C;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(246,238,248,.65));box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(120,80,130,.12),0 8px 16px -12px rgba(150,70,150,.4)}
+.pf-src{margin:0;font-size:12.5px;color:#9AA0A8}
+.pf-design{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:clamp(18px,2.4vw,30px)}
+.pf-design figure{margin:0}.pf-design .tx-zoom{border:0;background:none;aspect-ratio:var(--ar);width:100%}.pf-design img{width:100%;height:100%;object-fit:contain}
+.pf-design .pf-card p + p{margin-top:10px}
+.pf-dn{font-size:12px!important;font-weight:600!important;letter-spacing:.06em;color:#9A5A8E!important}
+.pf-deck-wrap{position:relative}
+.pf-deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin}
+.pf-slide{flex:0 0 min(78%,620px);aspect-ratio:1600/854;scroll-snap-align:start;border-radius:12px;overflow:hidden;box-shadow:0 14px 28px -18px rgba(16,24,40,.45),0 0 0 1px rgba(16,24,40,.06);background:#fff}
+.pf-slide img{object-fit:contain}
+.pf-deck-arr{position:absolute;top:calc(50% - 30px);z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.95);font-size:17px;color:#2A2D33;cursor:pointer;background:rgba(255,255,255,.88);box-shadow:0 8px 20px -10px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05)}
+.pf-deck-arr.prev{left:8px}.pf-deck-arr.next{right:8px}
+@media (max-width:700px){.pf-two,.pf-design{grid-template-columns:minmax(0,1fr)}.pf-slide{flex-basis:88%}}
 </style>
 </head>
 <body>
@@ -3820,12 +3842,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     <div class="cs-top">
       <a class="back" href="#work">&larr; All work</a>
       <header class="cs-head">
-        <p class="label">Product design &middot; Independent project &middot; In progress</p>
+        <p class="label">Margie &middot; Product design &middot; Independent project &middot; In progress</p>
         <h1 class="cs-title">Perfume Bottle</h1>
       </header>
 <h2 class="cs8-h" id="pf-s1-h"><span class="cs8-n">01</span>Overview</h2>
       <div class="pf-top">
-        <figure class="pf-fig"><button type="button" class="tx-zoom pf-zoom" style="--ar:1581/2035" data-full="img/perfume/sketches.jpg" data-cap="Research drawing &middot; Amouage Interlude Man, taken apart" aria-label="Enlarge: research drawing of the Amouage Interlude Man bottle"><img src="img/perfume/sketches.jpg" alt="My hand-drawn, grey-shaded study of the Amouage Interlude Man bottle, a rectangular bottle with a wide flared cap: the bottle from the front, from an angle, and taken apart into the cap with its sprayer tube and the empty glass body" width="1581" height="2035"></button><figcaption class="label">Research drawing &middot; Amouage Interlude Man</figcaption></figure>
+        <figure class="pf-fig pf-hero"><button type="button" class="tx-zoom bare" style="--ar:1008/677" data-full="img/perfume/bottles.jpg" data-cap="Margie &middot; the Downward Flower and the Handbag, modeled in Blender" aria-label="Enlarge: our two bottle designs"><img src="img/perfume/bottles.jpg" width="1008" height="677" alt="Our two perfume bottles modeled in Blender: a pink flower-shaped bottle with a green leaf cap, and a pink handbag-shaped bottle with a brown lid and handle"></button><figcaption class="label">Margie &middot; our two bottles, modeled in Blender</figcaption></figure>
         <div class="pf-side">
           <div class="pf-card pf-intro"><p class="lede">A perfume bottle designed for people with motion disabilities: easy to hold and spray, and still beautiful.</p>
           <p class="kit-note">Case study in progress &middot; more coming soon.</p>
@@ -3835,6 +3857,7 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
             <div><dt class="label">What I did</dt><dd>Research, paper sketches, digital drawings, 3D design</dd></div>
             <div><dt class="label">Timeline</dt><dd>Sep &ndash; Dec 2026</dd></div>
             <div><dt class="label">Tools</dt><dd>Hand sketching, Procreate, Blender</dd></div>
+            <div><dt class="label">Outcome</dt><dd>Two bottle designs, drawn and modeled in 3D</dd></div>
             <div><dt class="label">Team</dt><dd>Ana Galić, <a href="https://www.linkedin.com/in/nennin-toure/" target="_blank" rel="noopener">Nennin Toure</a>, Aisha, Ruth</dd></div>
           </dl>
         </div>
@@ -3854,16 +3877,40 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 
 <div class="cs8" id="pf-s4" aria-labelledby="pf-s4-h">
 <h2 class="cs8-h" id="pf-s4-h"><span class="cs8-n">04</span>Process</h2>
+        <section class="block-section" aria-label="Brainstorming">
+          <p class="label">Brainstorming</p>
+          <figure class="pf-wide"><button type="button" class="tx-zoom bare" style="--ar:1750/524" data-full="img/perfume/boards.jpg" data-cap="Brainstorming boards: Explore, then Define" aria-label="Enlarge: brainstorming boards"><img src="img/perfume/boards.jpg" width="1750" height="524" alt="Two brainstorming boards of sticky notes and images: the first compares product categories and bottle designs, the second names users, problems and requirements" loading="lazy"></button></figure>
+          <div class="pf-two"><div class="pf-card"><p><b>Explore</b>We compared product categories, chose fragrance, and studied good and bad bottle designs.</p></div><div class="pf-card"><p><b>Define</b>We named our users and their problems, then set requirements for a compact, light, easy-to-grip bottle.</p></div></div>
+        </section>
         <section class="block-section" aria-label="Research">
           <p class="label">Research</p>
           <div class="pf-card pf-note"><p>Before designing our own bottle, I drew bottles we admired to understand how they were built and why they worked.</p></div>
           <ul class="pf-refs"><li><b>Carolina Herrera, Good Girl</b><span>Visually striking and original.</span></li><li><b>Rare Beauty, Rare Eau de Parfum</b><span>One of the first bottles designed to be accessible, and still original.</span></li><li><b>Amouage, Interlude Man</b><span>Simple, beautiful and memorable.</span></li></ul>
           <div class="pf-study"><p class="pf-study-h pf-card"><b>Carolina Herrera, Good Girl</b><span>My Procreate studies of the stiletto-shaped bottle: the side in color, the back, and the side again in grey to study how light moves across the glass.</span></p><div class="pf-rd-row" data-gallery="Carolina Herrera Good Girl"><figure class="pf-rd pf-rd-gg-side"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/goodgirl-side.webp" data-cap="Carolina Herrera Good Girl &middot; Side, in color &middot; Procreate" aria-label="Enlarge: Carolina Herrera Good Girl, side, in color"><img src="img/perfume/research/goodgirl-side.webp" width="637" height="1400" alt="The Good Girl bottle from the side, drawn in Procreate: a deep blue stiletto-shaped glass body with a black cap at the top and a gold heel" loading="lazy"></button><figcaption><b>Side, in color</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-gg-back"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/goodgirl-back.webp" data-cap="Carolina Herrera Good Girl &middot; Back &middot; Procreate" aria-label="Enlarge: Carolina Herrera Good Girl, back"><img src="img/perfume/research/goodgirl-back.webp" width="528" height="1400" alt="The Good Girl bottle from behind, drawn in black and grey in Procreate, showing the glossy cap and the ribbed fan where the heel meets the body" loading="lazy"></button><figcaption><b>Back</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-gg-grey"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/goodgirl-grey.webp" data-cap="Carolina Herrera Good Girl &middot; Side, in grey &middot; Procreate" aria-label="Enlarge: Carolina Herrera Good Girl, side, in grey"><img src="img/perfume/research/goodgirl-grey.webp" width="728" height="1400" alt="The Good Girl bottle from the side, shaded in black and grey in Procreate to study its light and reflections" loading="lazy"></button><figcaption><b>Side, in grey</b><span>Procreate</span></figcaption></figure></div></div><div class="pf-study"><p class="pf-study-h pf-card"><b>Rare Beauty, Rare Eau de Parfum</b><span>My Procreate studies: the full bottle in color, then the glass body and the wide cap on their own to understand how the bottle opens and how it sits in the hand.</span></p><div class="pf-rd-row" data-gallery="Rare Beauty Rare Eau de Parfum"><figure class="pf-rd pf-rd-rb-full"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/rare-full.webp" data-cap="Rare Beauty Rare Eau de Parfum &middot; Full bottle &middot; Procreate" aria-label="Enlarge: Rare Beauty, full bottle"><img src="img/perfume/research/rare-full.webp" width="1343" height="1361" alt="The Rare Beauty bottle drawn in color in Procreate: a round, rosy glass body under a wide champagne-colored dome and a flat round cap" loading="lazy"></button><figcaption><b>Full bottle</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-rb-body"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/rare-body.webp" data-cap="Rare Beauty Rare Eau de Parfum &middot; Glass body &middot; Procreate" aria-label="Enlarge: Rare Beauty, glass body"><img src="img/perfume/research/rare-body.webp" width="948" height="607" alt="The Rare Beauty glass body on its own, shaded in grey in Procreate: a wide, low round jar with a label area on the front" loading="lazy"></button><figcaption><b>Glass body</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-rb-cap"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/rare-cap.webp" data-cap="Rare Beauty Rare Eau de Parfum &middot; Cap &middot; Procreate" aria-label="Enlarge: Rare Beauty, cap"><img src="img/perfume/research/rare-cap.webp" width="946" height="533" alt="The Rare Beauty cap on its own, shaded in grey in Procreate: a wide flat disc on a short neck, over a rounded dome" loading="lazy"></button><figcaption><b>Cap</b><span>Procreate</span></figcaption></figure></div></div><div class="pf-study"><p class="pf-study-h pf-card"><b>Amouage, Interlude Man</b><span>My Procreate studies: the front, an angle, and the cap and sprayer taken apart from the glass body to see how the pieces fit together.</span></p><div class="pf-rd-row" data-gallery="Amouage Interlude Man"><figure class="pf-rd pf-rd-front"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-front.webp" data-cap="Amouage Interlude Man &middot; Front &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, front"><img src="img/perfume/research/amouage-front.webp" width="424" height="825" alt="The front of the Amouage Interlude Man bottle, drawn in Procreate: a deep blue glass body with a white sun emblem and two label bars, under a wide gold cap" loading="lazy"></button><figcaption><b>Front</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-angle"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-angle.webp" data-cap="Amouage Interlude Man &middot; Angle &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, angle"><img src="img/perfume/research/amouage-angle.webp" width="632" height="1400" alt="The Amouage Interlude Man bottle from an angle, drawn in Procreate, showing the depth of the blue glass and the curve of the gold cap" loading="lazy"></button><figcaption><b>Angle</b><span>Procreate</span></figcaption></figure><figure class="pf-rd pf-rd-parts"><button type="button" class="tx-zoom bare" data-full="img/perfume/research/amouage-parts.webp" data-cap="Amouage Interlude Man &middot; Taken apart &middot; Procreate" aria-label="Enlarge: Amouage Interlude Man, taken apart"><img src="img/perfume/research/amouage-parts.webp" width="1344" height="1369" alt="The Amouage Interlude Man bottle taken apart, drawn in grey in Procreate: the flared cap with its sprayer tube on the left and the empty glass body on the right" loading="lazy"></button><figcaption><b>Taken apart</b><span>Procreate</span></figcaption></figure></div></div>
         </section>
+        <section class="block-section" aria-label="What users told researchers">
+          <p class="label">What people with limited hand function told researchers</p>
+          <div class="vl-strip pf-stats"><div class="vl-cell"><strong>96%</strong><span>said an oversized pump was easier to press</span></div><div class="vl-cell"><strong>95%</strong><span>said the bottle&rsquo;s shape gave a more secure grip</span></div><div class="vl-cell"><strong>80%+</strong><span>found the caps easier to hold, and often easier to open</span></div></div>
+          <p class="pf-needs"><span>So our bottles needed:</span><b>A big spray button</b><b>A palm-fitting shape</b><b>No loose cap</b></p>
+          <p class="pf-src">Sources: Rare Beauty perfume study, 56 volunteers (Mart&iacute;n, Marnov, 2025) &middot; Fullmer et al., 57 adults, medRxiv, 2024</p>
+        </section>
+        <section class="block-section" aria-label="Materials">
+          <p class="label">Materials</p>
+          <div class="pf-card pf-note"><p>A light, refillable bottle you keep: a reusable outer body and a replaceable inner cartridge, light enough to travel with. You replace only the cartridge, not the whole bottle, so there is less packaging waste.</p></div>
+          <ul class="pf-refs"><li><b>Outer shell &middot; TPE</b><span>Thermoplastic elastomer: flexible, light, and takes any shape, color or texture.</span></li><li><b>Inner cartridge &middot; glass</b><span>Type III soda-lime glass: fragrance-safe, affordable, recyclable and replaceable.</span></li><li><b>Spray pump and cap &middot; PP</b><span>Polypropylene: light, affordable, durable and reusable.</span></li></ul>
+        </section>
         <section class="block-section" aria-label="Rough ideas">
           <p class="label">Rough ideas</p>
           <div class="pf-ideas-row"><figure class="pf-photo"><button type="button" class="tx-zoom" data-full="img/perfume/ideas/design-ideas.jpg" data-cap="Some of our design ideas" aria-label="Enlarge: some of our design ideas"><img src="img/perfume/ideas/design-ideas.jpg" width="1350" height="1800" alt="Pencil sketches of perfume bottle ideas spread across several sheets of paper on a table: an hourglass bottle with butterfly wings and handwritten notes, bottles shaped like handbags with handles and buckles, and a sliding lock on the cap" loading="lazy"></button><figcaption>Some of our design ideas</figcaption></figure>
           <div class="pf-card pf-ideas-card"><p><b>Idea 1 &middot; Butterfly</b>An hourglass bottle with butterfly wings and finger grips at the waist. Its cap slides around the bottle to open it.</p><p><b>Idea 2 &middot; Handle</b>A wide, low bottle with an arched handle to carry and grip it. The handle lid lifts off to reveal the sprayer.</p><p><b>Idea 3 &middot; Buckle</b>A bag-like bottle with a buckle on the front and a wide flat top that is easy to press.</p></div></div>
+        </section>
+        <section class="block-section" aria-label="Two designs">
+          <p class="label">Two designs to develop</p>
+          <p class="cs8-p">From our sketches we chose two ideas and drew each one in Procreate, taken apart and put together.</p>
+          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1068/684" data-full="img/perfume/flower.jpg" data-cap="Design 01 &middot; The Downward Flower" aria-label="Enlarge: The Downward Flower"><img src="img/perfume/flower.jpg" width="1068" height="684" alt="The Downward Flower: the bottle drawn taken apart in grey, the cap and inner bottle, and the finished pink petal-shaped bottle with a leaf cap" loading="lazy"></button></figure>
+            <div class="pf-card"><p class="pf-dn">Design 01</p><p><b>The Downward Flower</b></p><p><b>Push-down cap</b>Press the flat cap down to spray. No twisting and no force needed.</p><p><b>Stable base</b>Inside the petals, a narrow bottle widens at the bottom so it doesn&rsquo;t tip over.</p><p><b>Petals</b>A unique, memorable look that also adds stability.</p><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div>
+          <div class="pf-design"><figure><button type="button" class="tx-zoom bare" style="--ar:1065/525" data-full="img/perfume/handbag.jpg" data-cap="Design 02 &middot; The Handbag" aria-label="Enlarge: The Handbag"><img src="img/perfume/handbag.jpg" width="1065" height="525" alt="The Handbag: the lid and inner body drawn taken apart, and the finished pink handbag-shaped bottle with a brown lid and handle" loading="lazy"></button></figure>
+            <div class="pf-card"><p class="pf-dn">Design 02</p><p><b>The Handbag</b></p><p><b>Push-down cap</b>Press the lid down to spray. No force needed.</p><p><b>Handle</b>Easy to grip, lift and carry.</p><p><b>Sustainable body</b>The inner body sits under the design, in a sustainable material.</p><p><b>Braille</b>A Braille label on the bottom, so the bottle works for as many people as possible.</p></div></div>
         </section>
 </div>
 
@@ -3880,10 +3927,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 <div class="cs8" id="pf-s7" aria-labelledby="pf-s7-h">
 <h2 class="cs8-h" id="pf-s7-h"><span class="cs8-n">07</span>Final Product</h2>
 <section class="block-section"><h3 class="sec-title ss-sub-h" style="margin-top:0">Final design</h3>
-<p class="pf-soon cs8-soon">Our final bottle, modeled in Blender, is coming soon.</p>
+<p class="cs8-p">Two bottles, the Downward Flower and the Handbag, modeled in Blender. More renders are coming as we finish the models.</p>
+<figure class="pf-wide pf-final"><button type="button" class="tx-zoom bare" style="--ar:1008/677" data-full="img/perfume/bottles.jpg" data-cap="Margie &middot; the Downward Flower and the Handbag" aria-label="Enlarge: our two bottles"><img src="img/perfume/bottles.jpg" width="1008" height="677" alt="Our two perfume bottles side by side: the pink Downward Flower with a leaf cap, and the pink Handbag with a brown lid" loading="lazy"></button></figure>
 </section>
 <section class="block-section"><h3 class="sec-title ss-sub-h" style="margin-top:0">Final presentation</h3>
-<p class="pf-soon cs8-soon">Our final presentation is coming soon.</p>
+<p class="cs8-p">Our final presentation, in progress. Click a slide to see it full size and flip through the deck.</p>
+<div class="pf-deck-wrap"><button type="button" class="pf-deck-arr prev" aria-label="Previous slides">&larr;</button><div class="pf-deck" data-gallery="Margie &middot; Final presentation"><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s01.webp"><img src="img/perfume/deck/s01.webp" width="1600" height="854" alt="Final presentation, slide 1" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s02.webp"><img src="img/perfume/deck/s02.webp" width="1600" height="854" alt="Final presentation, slide 2" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s03.webp"><img src="img/perfume/deck/s03.webp" width="1600" height="854" alt="Final presentation, slide 3" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s04.webp"><img src="img/perfume/deck/s04.webp" width="1600" height="854" alt="Final presentation, slide 4" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s05.webp"><img src="img/perfume/deck/s05.webp" width="1600" height="854" alt="Final presentation, slide 5" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s06.webp"><img src="img/perfume/deck/s06.webp" width="1600" height="854" alt="Final presentation, slide 6" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s07.webp"><img src="img/perfume/deck/s07.webp" width="1600" height="854" alt="Final presentation, slide 7" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s08.webp"><img src="img/perfume/deck/s08.webp" width="1600" height="854" alt="Final presentation, slide 8" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s09.webp"><img src="img/perfume/deck/s09.webp" width="1600" height="854" alt="Final presentation, slide 9" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s10.webp"><img src="img/perfume/deck/s10.webp" width="1600" height="854" alt="Final presentation, slide 10" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s11.webp"><img src="img/perfume/deck/s11.webp" width="1600" height="854" alt="Final presentation, slide 11" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s12.webp"><img src="img/perfume/deck/s12.webp" width="1600" height="854" alt="Final presentation, slide 12" loading="lazy"></button><button type="button" class="tx-ph pf-slide" data-full="img/perfume/deck/s13.webp"><img src="img/perfume/deck/s13.webp" width="1600" height="854" alt="Final presentation, slide 13" loading="lazy"></button></div><button type="button" class="pf-deck-arr next" aria-label="Next slides">&rarr;</button></div>
 </section>
 </div>
 
@@ -5276,6 +5325,13 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
     let loaded = false; const loadAll = () => { if (loaded) return; loaded = true; for (let n = 1; n <= N; n++){ const im = new Image(); im.src = src(n); if (im.decode) im.decode().catch(() => {}); } };
     if ('IntersectionObserver' in window){ const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)){ loadAll(); io.disconnect(); } }, {rootMargin: '600px'}); io.observe(box); } else loadAll();
     render();
+  })();
+  /* Perfume deck: arrows scroll the slide strip */
+  (function(){
+    const d = document.querySelector('.pf-deck'); if (!d) return;
+    const w = d.closest('.pf-deck-wrap');
+    w.querySelector('.prev').addEventListener('click', () => d.scrollBy({left: -d.clientWidth * .8, behavior: 'smooth'}));
+    w.querySelector('.next').addEventListener('click', () => d.scrollBy({left: d.clientWidth * .8, behavior: 'smooth'}));
   })();
 })();
 </script>
