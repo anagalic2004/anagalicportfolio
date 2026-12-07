@@ -2611,6 +2611,12 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 .gallery.framed .pf-cover,.pf-cover{background:#fff!important}
 .pf-cover .cover-img{object-fit:contain;padding:12% 4% 4%}
 .wip-tag{position:absolute;right:4%;top:4%;z-index:4;padding:6px 14px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#3A2A3C;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(246,238,248,.75));box-shadow:inset 0 1px 1px #fff,0 0 0 1px rgba(120,80,130,.14),0 8px 18px -10px rgba(150,70,150,.45)}
+/* Perfume: images never crop on hover; the whole image lifts instead */
+[data-view="perfume"] .tx-zoom,[data-view="perfume"] .tx-ph{overflow:visible!important}
+[data-view="perfume"] .tx-zoom:hover img,[data-view="perfume"] .tx-ph:hover img{transform:none!important}
+[data-view="perfume"] .tx-zoom.bare,[data-view="perfume"] .pf-photo .tx-zoom,[data-view="perfume"] .pf-slide{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+[data-view="perfume"] .tx-zoom.bare:hover,[data-view="perfume"] .pf-photo .tx-zoom:hover,[data-view="perfume"] .pf-slide:hover{transform:translateY(-4px)}
+[data-view="perfume"] .pf-photo .tx-zoom,[data-view="perfume"] .pf-slide{overflow:hidden!important}
 </style>
 </head>
 <body>
