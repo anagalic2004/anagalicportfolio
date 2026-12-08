@@ -2621,6 +2621,25 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 /* Case studies: no line above Overview, no section numbers */
 article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 .cs8-n{display:none!important}
+/* Peaceland: one heading style, one body style, nothing bold */
+[data-view="peaceland"] .pl-h3{margin:0 0 12px;font-size:18px!important;font-weight:500!important;line-height:1.35;letter-spacing:0!important;text-transform:none!important;color:#1E2128!important}
+[data-view="peaceland"] .pl-body p,[data-view="peaceland"] .pl-list li,[data-view="peaceland"] .cs8-p,[data-view="peaceland"] .kit-note,[data-view="peaceland"] .pl-rq2,[data-view="peaceland"] .pf-goals span,[data-view="peaceland"] .stat span,[data-view="peaceland"] .pl-cloud p,[data-view="peaceland"] .rec-photos figcaption,[data-view="peaceland"] .rec-nyc-cap,[data-view="peaceland"] .meta dd{font-size:15px!important;line-height:1.65!important;font-weight:400!important;color:#6B717B!important;letter-spacing:0!important;text-transform:none!important}
+[data-view="peaceland"] .pl-body p{margin:0 0 12px;max-width:72ch}
+[data-view="peaceland"] .pl-list{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+[data-view="peaceland"] .pl-list li::marker{color:#B5BAC2}
+[data-view="peaceland"] .pl-cloud{margin:18px 0 0;padding:clamp(20px,2.4vw,28px);border-radius:22px;max-width:780px;background:linear-gradient(155deg,#FCFCFD 0%,#F4F4F6 45%,#E9E9EC 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)}
+[data-view="peaceland"] .pl-cloud p{margin:0}
+[data-view="peaceland"] .pl-rq2{margin:0 0 18px;max-width:72ch}
+[data-view="peaceland"] strong,[data-view="peaceland"] b{font-weight:400!important}
+[data-view="peaceland"] .pf-goals b{font-size:15px!important;color:#1E2128!important}
+[data-view="peaceland"] .stat strong{font-weight:400!important;color:#1E2128!important}
+[data-view="peaceland"] .stat .label,[data-view="peaceland"] .sec-head .label,[data-view="peaceland"] .meta dt{font-weight:400!important}
+[data-view="peaceland"] .cs8 + .cs8,[data-view="peaceland"] .block-section + .block-section{margin-top:clamp(40px,5vw,64px)}
+[data-view="peaceland"] .pl-body + .pl-cloud{margin-top:6px}
+[data-view="peaceland"] .pf-goals li::before{display:none}
+[data-view="peaceland"] .pl-links{margin-top:clamp(40px,5vw,64px)}
+[data-view="peaceland"] .block-section > .pl-h3 + .pl-cloud{margin-top:0}
+[data-view="peaceland"] .pl-body + .stats,[data-view="peaceland"] .stats + .pl-body{margin-top:28px}
 </style>
 </head>
 <body>
@@ -2776,13 +2795,12 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
     </div>
 <div class="cs8" id="pl-s2" aria-labelledby="pl-s2-h">
 <h2 class="cs8-h" id="pl-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
-<div class="pl-card8">
-        <div class="pl-sum-a">
-        <p class="lede">A narrative video game about a country 30 years after a civil war.</p>
-        <p class="lede pl-answer">Players relive survivors&rsquo; memories in a museum, and their choices shape its future.</p>
-        <p class="lede pl-answer">Set in the fictional country of Streynia and built from real stories from the Balkans, it shows the war through the eyes of people on every side.</p>
-        </div>
-<div class="pl-sum-b">        <p class="pl-q pl-q8">How can a game help young people move past divisions from a war they never lived through?</p></div>
+<div class="pl-body">
+<p>A narrative video game about a country 30 years after a civil war.</p>
+<p>Players relive survivors&rsquo; memories in a museum, and their choices shape its future.</p>
+<p>Set in the fictional country of Streynia and built from real stories from the Balkans, it shows the war through the eyes of people on every side.</p>
+</div>
+<div class="pl-cloud"><p>How can a game help young people move past divisions from a war they never lived through?</p></div>
 </div>
 </div>
 
@@ -2795,7 +2813,7 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 <div class="cs8" id="pl-s4" aria-labelledby="pl-s4-h">
 <h2 class="cs8-h" id="pl-s4-h"><span class="cs8-n">04</span>Process</h2>
 <section class="block-section wf" aria-label="Workflow">
-      <div class="sec-head"><p class="label label-strong">Narrative Team</p><p class="label">Click a diagram to zoom in</p></div>
+      <div class="sec-head"><h3 class="pl-h3">Narrative Team</h3><p class="label">Click a diagram to zoom in</p></div>
       <div class="wf-tabs" role="tablist" aria-label="Workflow diagrams">
         <button type="button" class="wf-tab" role="tab" id="wf-tab-0" aria-controls="wf-fig-0" aria-selected="true" tabindex="0">Overview</button>
         <button type="button" class="wf-tab" role="tab" id="wf-tab-1" aria-controls="wf-fig-1" aria-selected="false" tabindex="-1">Stage 1 · Research</button>
@@ -2810,7 +2828,7 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
     </section>
 <section class="block-section" aria-labelledby="pitch-h">
       <div class="sec-head">
-        <div class="sec-head-l"><p class="label label-strong" id="pitch-h">Design Team</p><a class="sub-btn" href="https://docs.google.com/document/d/1SC378zWuMB42MeR5irhs17Wpv361CEoai3CuiOIdDi0/preview" target="_blank" rel="noopener">Read my process log <span aria-hidden="true">&nearr;</span></a></div>
+        <div class="sec-head-l"><h3 class="pl-h3" id="pitch-h">Design Team</h3><a class="sub-btn" href="https://docs.google.com/document/d/1SC378zWuMB42MeR5irhs17Wpv361CEoai3CuiOIdDi0/preview" target="_blank" rel="noopener">Read my process log <span aria-hidden="true">&nearr;</span></a></div>
         <p class="label">Click an image to zoom in</p>
       </div>
       <p class="kit-note art-note">I led characterization and art research, so every character, place and artifact was researched and chosen before the Art Team drew it.<br>These drawings will be remodeled in 3D for the game.</p>
@@ -2870,21 +2888,29 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
         <div class="stat"><p class="label">Regions</p><strong>4</strong><span>international regions for playtests and stakeholder interviews</span></div>
         <div class="stat"><p class="label">Languages</p><strong>3</strong><span>languages for the research and playtests</span></div>
       </div>
-      <div class="noticed">
-        <div class="noticed-main"><p class="label">What players noticed</p>
-          <ul class="noticed-list">
-            <li><strong>&ldquo;Very authentic.&rdquo;</strong></li>
-            <li>Two playtesters, aged 32 and 57, said the game felt not only about them, but for them.</li>
-            <li><strong>The art:</strong> the museum tree, the town square updating, and the living-room details: crochet, wallpaper and plants.</li>
-            <li><strong>Authentic props:</strong> the memorial chocolate cake, packing the suitcase, the bakery and the ID badge art.</li>
-          </ul></div>
+      <div class="pl-body">
+      <h3 class="pl-h3">What players noticed</h3>
+      <ul class="pl-list">
+        <li>&ldquo;Very authentic.&rdquo;</li>
+        <li>Two playtesters, aged 32 and 57, said the game felt not only about them, but for them.</li>
+        <li>The art: the museum tree, the town square updating, and the living-room details, like crochet, wallpaper and plants.</li>
+        <li>Authentic props: the memorial chocolate cake, packing the suitcase, the bakery and the ID badge art.</li>
+      </ul>
       </div>
     </section>
 </div>
 
 <div class="cs8" id="pl-s6" aria-labelledby="pl-s6-h">
 <h2 class="cs8-h" id="pl-s6-h"><span class="cs8-n">06</span>Iteration</h2>
-<p class="pf-soon cs8-soon">What we changed after playtests, before and after: coming soon.</p>
+<div class="pl-body">
+<p>After the playtests, we made changes to the game:</p>
+<ul class="pl-list">
+<li>We now show that time is passing in the museum, using imagery.</li>
+<li>We plan to make the consequences of players&rsquo; choices more visible and harsher.</li>
+<li>The team is securing music and sound effects to play in the game.</li>
+<li>For our SUNY gameplay sessions, we interviewed players before and after they played, to test their bias. This gave us a more concrete measure of bias.</li>
+</ul>
+</div>
 </div>
 
 <div class="cs8" id="pl-s7" aria-labelledby="pl-s7-h">
@@ -2900,30 +2926,24 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
     </a>
       <figure class="pl-news"><button type="button" class="tx-zoom bare" style="--ar:1604/1383" data-full="img/peaceland/art/newspaper.webp" data-cap="Streynia Times · the in-game newspaper" aria-label="Enlarge: Streynia Times, the in-game newspaper"><img src="img/peaceland/art/newspaper.webp" alt="The in-game newspaper, the Streynia Times of May 14, 2025: Debut of the Memory Tree at the Mirnovo Museum, and 30 Years Since Ceasefire: Has anything changed?" width="1604" height="1383"></button></figure>
 </div>
-<section class="block-section"><h3 class="sec-title ss-sub-h">Gameplay</h3>
+<section class="block-section"><h3 class="pl-h3">Gameplay</h3>
       <div class="built-group"><div class="built built-gifs" role="group" aria-label="Gameplay">
           <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-kitchen.gif" data-cap="Kitchen memory" aria-label="Enlarge: Kitchen memory"><img src="img/peaceland/art/gif-kitchen.gif" alt="A memory scene in a family kitchen: one young man sits at the table while another stands in the foreground, looking worried" loading="lazy" width="800" height="450"></button></div></div><figcaption>Kitchen memory</figcaption></figure>
           <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-letter.gif" data-cap="Torn letter puzzle" aria-label="Enlarge: Torn letter puzzle"><img src="img/peaceland/art/gif-letter.gif" alt="Mini-game: the player pieces together a torn love letter signed by Ruzica" loading="lazy" width="800" height="450"></button></div></div><figcaption>Torn letter puzzle</figcaption></figure>
           <figure class="built-fig"><div class="ipad"><div class="ipad-screen"><button type="button" class="tx-zoom" style="--ar:800/450" data-full="img/peaceland/art/gif-memory-tree.gif" data-cap="At the memory tree" aria-label="Enlarge: At the memory tree"><img src="img/peaceland/art/gif-memory-tree.gif" alt="Two characters stand in front of the memory tree in the museum, next to its War Memorial sign" loading="lazy" width="800" height="450"></button></div></div><figcaption>At the memory tree</figcaption></figure>
         </div></div>
 </section>
-<section class="block-section"><h3 class="sec-title ss-sub-h">Results</h3>
-<figure class="question q-blue pl-quote">
-<span class="pl-q-tag">Key finding</span>
-      <p>Many players first bonded with the character most &ldquo;like them.&rdquo; By the end, they had switched.</p>
-    </figure>
+<section class="block-section"><h3 class="pl-h3">Results</h3>
+<div class="pl-cloud"><p>Key finding: many players first bonded with the character most &ldquo;like them.&rdquo; By the end, they had switched.</p></div>
 </section>
 <section class="block-section" aria-labelledby="pl-rec-h">
-      <h3 class="sec-title ss-sub-h">Recognition</h3>
-      <div class="noticed">
-        <div class="noticed-main"><p class="label">Awards &amp; exhibitions</p>
-          <ul class="noticed-list">
-            <li><strong>Schwartz Discover Scholar</strong> · 2026 grant for summer research</li>
-            <li><strong>Imagine RIT</strong> · April 25, 2026</li>
-            <li><strong>Undergraduate Research Poster Showcase</strong> · October 30, 2026</li>
-            <li><strong>NYC PIT Pop Up</strong> · Oculus, World Trade Center · November 8, 2026</li>
-          </ul></div>
-      </div>
+      <h3 class="pl-h3">Recognition</h3>
+      <ul class="pl-list">
+        <li>Schwartz Discover Scholar, a 2026 grant for summer research</li>
+        <li>Imagine RIT, April 25, 2026</li>
+        <li>Undergraduate Research Poster Showcase, October 30, 2026</li>
+        <li>NYC PIT Pop Up, Oculus, World Trade Center, November 8, 2026</li>
+      </ul>
       <div class="rec-photos">
         <figure class="photo-wide rec-ph"><button type="button" class="tx-zoom" style="--ar:1/1" data-full="img/peaceland/showcase-2026.jpg" data-cap="Undergraduate Research Poster Showcase · October 30, 2026" aria-label="Enlarge: me with my Peaceland poster at the Undergraduate Research Poster Showcase"><img src="img/peaceland/showcase-2026.jpg" alt="Ana standing beside her Peaceland research poster and a laptop showing the game's title screen at the University of Rochester Undergraduate Research Poster Showcase" loading="lazy" width="1200" height="1200"></button>
         <figcaption class="label">Undergraduate Research Poster Showcase · October 30, 2026</figcaption></figure>
@@ -2940,7 +2960,7 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
       </div>
     </section>
 <div class="pl-links">
-      <p class="kit-note pl-rq"><span class="label">Research question · Schwartz Discover Scholar</span>&ldquo;How might a video game about a fictional post-war country reduce inherited bias among people living in countries which have experienced brutal conflicts?&rdquo;</p>
+      <h3 class="pl-h3">Research question</h3><p class="pl-rq2">&ldquo;How might a video game about a fictional post-war country reduce inherited bias among people living in countries which have experienced brutal conflicts?&rdquo;</p>
       <div class="linkrow">
       <a class="biglink with-thumb" href="AnaGalic_Peaceland_Poster.pdf" target="_blank" rel="noopener"><img class="poster-thumb" src="img/peaceland-poster-thumb.jpg" alt="Preview of my final research poster for Peaceland" width="360" height="270" loading="lazy"><span><small>Final research poster · PDF</small><strong>See my final research poster</strong></span><span class="arrow" aria-hidden="true">&#8599;</span></a>
       <a class="biglink biglink-wide" href="https://www.canva.com/design/DAHTzHZxx1I/zd1EjBybpXDIA4-yon45hg/view" target="_blank" rel="noopener"><span><small>Pitch deck · Canva</small><strong>See the full pitch</strong></span><span class="arrow" aria-hidden="true">&#8599;</span></a>
@@ -2950,7 +2970,10 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 
 <div class="cs8" id="pl-s8" aria-labelledby="pl-s8-h">
 <h2 class="cs8-h" id="pl-s8-h"><span class="cs8-n">08</span>Reflection</h2>
-<p class="pf-soon cs8-soon">What I learned and what&rsquo;s next: coming soon.</p>
+<div class="pl-body">
+<p>I learned so much about UX/UI and video game design. I learned how important the support of a large team is, and how to manage my time better over the course of this year. I learned more about 3D design in Blender, and how to document my work better.</p>
+<p>I got the opportunity to explore, conduct research and bring my work around the world. That has been so rewarding, because we all felt like we were making a real difference.</p>
+</div>
 </div>
 
     <a class="next" href="#soulshine"><span class="label">Next project</span><span class="next-title">Soulshine &rarr;</span></a>
