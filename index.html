@@ -2805,6 +2805,38 @@ html body [data-view="soulshine"] .ss-considered{margin:0 0 clamp(22px,3vw,34px)
 html body [data-view="soulshine"] .ss-ut-stats{margin-top:22px}
 html body [data-view="soulshine"] .ss-said{margin-top:clamp(22px,3vw,34px)}
 html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
+/* Soulshine fixes */
+html body article.view .swatch .sw-hex{font-size:10.5px!important;line-height:1.2!important;white-space:nowrap}
+html body article.view .swatch .sw-name{font-size:12.5px!important;line-height:1.35!important}
+html body article.view .chip-color{align-items:flex-end;justify-content:flex-start;overflow:hidden}
+html body article.view .type-card{align-items:center!important}
+html body article.view .type-card .type-sample{font-size:14px!important;line-height:1.35!important}
+html body [data-view="soulshine"] .ss-how{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin-top:18px}
+html body [data-view="soulshine"] .ss-how-tag{background:none!important;box-shadow:none!important;padding:0!important;font-size:18px!important;font-weight:500!important;color:#1E2128!important;margin:0 0 10px!important}
+html body [data-view="soulshine"] .ss-how li{font-size:13.5px!important;color:#6B717B!important}
+html body article.view p.cs8-p,html body article.view .pl-body p{color:#6B717B!important}
+html body [data-view="soulshine"] .ss-ut-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+html body [data-view="soulshine"] .ss-ut-stats .stat{border:0!important;border-radius:22px;padding:clamp(18px,2.2vw,26px)!important;background:linear-gradient(155deg,#FCFCFD 0%,#F1F3F8 50%,#E4E8F2 100%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)}
+html body [data-view="soulshine"] .ss-ut-stats .stat::before{display:none!important}
+html body [data-view="soulshine"] .ss-ut-stats .stat strong{font-size:clamp(28px,3vw,40px)!important;color:#1E2128!important}
+html body [data-view="soulshine"] #ss-s5 .block-section,html body [data-view="soulshine"] #ss-s6 .block-section{margin-bottom:0!important;padding-bottom:0!important}
+html body [data-view="soulshine"] .ss-site-top{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;align-items:center}
+html body [data-view="soulshine"] .ss-note-card{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+html body [data-view="soulshine"] .ss-note-card .label{background:none!important;box-shadow:none!important;padding:0!important;font-size:18px!important;font-weight:500!important;color:#1E2128!important;text-transform:none!important;letter-spacing:0!important;margin:0 0 10px!important}
+html body [data-view="soulshine"] .ss-note-card p:not(.label){font-size:13.5px!important;line-height:1.6!important;color:#6B717B!important;text-align:justify}
+html body article.view .ss-jump button{background:linear-gradient(160deg,#FFFFFF 0%,#F7F8FA 100%)!important;border:1px solid rgba(16,24,40,.09)!important;color:#1E2128!important;box-shadow:inset 0 1px 0 #fff,inset 4px 4px 10px rgba(16,24,40,.04),0 14px 26px -16px rgba(16,24,40,.22)!important;text-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:500!important}
+html body article.view .ss-jump button:hover{filter:brightness(.98)}
+html body article.view .l3-chips button{background:linear-gradient(160deg,#FFFFFF 0%,#F7F8FA 100%)!important;border:1px solid rgba(16,24,40,.09)!important;color:#1E2128!important;box-shadow:inset 0 1px 0 #fff,inset 4px 4px 10px rgba(16,24,40,.04),0 14px 26px -16px rgba(16,24,40,.22)!important;text-shadow:none!important}
+html body article.view .l3-chips button[aria-pressed="true"]{background:linear-gradient(160deg,#C4DAF0 0%,#A9C7E6 55%,#93B8DE 100%)!important;border:1px solid rgba(90,135,190,.65)!important;color:#15304F!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 26px -16px rgba(16,24,40,.25)!important}
+html body [data-view="soulshine"] .ss-ideation{max-width:720px;margin:clamp(18px,2.4vw,28px) 0 clamp(22px,3vw,34px)}
+html body [data-view="soulshine"] .ss-ideation .tx-zoom{background:none!important;box-shadow:none!important}
+html body [data-view="soulshine"] .ss-role-lead{grid-template-columns:minmax(0,1fr)!important}
+html body [data-view="soulshine"] .ss-reflect .pl-h3 + .pl-list{margin-bottom:18px}
+html body [data-view="soulshine"] .ss-reflect li strong{font-weight:500;color:#3A3F47}
+html body article.view .pl-sec-fig figcaption,html body article.view .pl-sec-fig figcaption.label{font-size:13px!important;letter-spacing:normal!important;text-transform:none!important;color:#8A9099!important;font-weight:400!important;margin-top:10px;line-height:1.5}
+html body [data-view="soulshine"] .ss-ideation .tx-zoom{border:0!important;padding:0!important}
+html body [data-view="soulshine"] .ss-ideation{margin-top:8px!important}
+html body article.view .cs8 + .cs8,html body article.view .cs8{margin-top:clamp(36px,4.4vw,56px)!important}
 </style>
 </head>
 <body>
@@ -3251,7 +3283,7 @@ html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
       <div class="ss-role-cards">
         <div class="hl ss-role-lead">
           <div class="ss-role-text"><p class="label">Team Lead</p><ul class="ss-pts"><li>Led a team of four across hardware and software</li><li>Ran our workflow, timeline and weekly priorities</li><li>Interviewed 15 users about our prototype</li></ul></div>
-          <button type="button" class="tx-zoom ss-board" style="--ar:1200/790" data-full="img/soulshine/planning-board.jpg" data-cap="Soulshine planning board · how the team weighed materials, lighting, wiring, scent and sound" aria-label="Enlarge the team's planning board"><img src="img/soulshine/planning-board-3d.webp?v=2" alt="The Soulshine planning board tilted in 3D, with sticky notes lifting off it" width="1200" height="790" loading="lazy"></button>
+          
         </div>
         <div class="hl">
           <p class="label">UX/UI &amp; Visual Designer</p><ul class="ss-pts"><li>Built personas and wireframed the app&rsquo;s core flows</li><li>Reworked the design after user feedback</li><li>Designed the website, logo and brand</li></ul>
@@ -3296,6 +3328,7 @@ html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
 <h2 class="cs8-h" id="ss-s4-h"><span class="cs8-n">04</span>Process</h2>
 <section class="block-section">
 <div class="pl-body ss-considered"><h3 class="pl-h3">What we considered</h3><p>We first thought about making only a physical device or only a mobile app. After talking to potential users during our research, we realized people needed both together, so we designed the lamp and the app as one product.</p></div>
+<figure class="pl-sec-fig ss-ideation"><button type="button" class="tx-zoom" style="--ar:1200/790" data-full="img/soulshine/planning-board.jpg" data-cap="Our Figma ideation board: we weighed materials, lighting, wiring, scent and sound before choosing one lamp with an app." aria-label="Enlarge the team's planning board"><img src="img/soulshine/planning-board-3d.webp?v=2" alt="The Soulshine planning board tilted in 3D, with sticky notes lifting off it" width="1200" height="790" loading="lazy"></button><figcaption class="label">Our Figma ideation board: we weighed materials, lighting, wiring, scent and sound before choosing one lamp with an app.</figcaption></figure>
 <p class="cs8-p">After the survey, I built personas, wireframed the website and the app&rsquo;s core flows, mapped how people move through the site, and then designed it in high fidelity on iPhone.</p>
       <div class="ss-flows" id="ss-web" style="margin-top:0">
         <div class="ss-pair">
@@ -3420,7 +3453,7 @@ html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
               <span class="type-aa" aria-hidden="true">Aa</span>
               <span class="type-name">Inter</span>
               <span class="type-use">Body text, descriptions and UI labels</span>
-              <span class="type-sample">Reclaim your attention with gentle, multi-sensory cues that guide you back to intentional focus.</span>
+              <span class="type-sample">Reclaim your attention.</span>
               <span class="weights"><span style="font-weight:300">300</span><span style="font-weight:400">400</span><span style="font-weight:500">500</span><span style="font-weight:600">600</span></span>
             </div>
           </div>
@@ -3454,19 +3487,15 @@ html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
         
       </div>
     </section>
-<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What we delivered</p>
-          <ul class="noticed-list">
-            <li><strong>A live website</strong> in light and dark mode, designed and built by me.</li>
-            <li><strong>A final presentation</strong> delivered on schedule in May 2026, with very positive feedback on our teamwork and consistency.</li>
-            <li><strong>The only group</strong> in the class to design a physical and a mobile product together.</li>
-            <li><strong>An A</strong> for every member of the team.</li>
-          </ul>
-        </div></div></section>
+
 </div>
 
 <div class="cs8" id="ss-s8" aria-labelledby="ss-s8-h">
 <h2 class="cs8-h" id="ss-s8-h"><span class="cs8-n">08</span>Reflection</h2>
-<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving. The audience&rsquo;s questions were about our aesthetic choices and ideation, which showed me how much people care about the why behind a design.</p></div></div></section>
+<div class="pl-body ss-reflect"><h3 class="pl-h3">What we delivered</h3><ul class="pl-list"><li><strong>A live website</strong> in light and dark mode, designed and built by me.</li>
+            <li><strong>A final presentation</strong> delivered on schedule in May 2026, with very positive feedback on our teamwork and consistency.</li>
+            <li><strong>The only group</strong> in the class to design a physical and a mobile product together.</li>
+            <li><strong>An A</strong> for every member of the team.</li></ul><h3 class="pl-h3">What I learned</h3><p>To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving. The audience&rsquo;s questions were about our aesthetic choices and ideation, which showed me how much people care about the why behind a design.</p></div>
 </div>
 
     
