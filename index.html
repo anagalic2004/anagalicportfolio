@@ -2796,6 +2796,15 @@ html body .pf-needs b{background:#F1F2F4!important;color:#3A3F47!important;box-s
 html body .pf-goals li::before{display:none!important}
 html body .ab2-side button.on{color:#1E2128!important}html body .ab2-side button:hover{color:#1E2128!important}
 html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span,html body [data-view="perfume"] .meta dd a:hover{color:#8A9099!important}
+html body article.view .pl-oneliner{margin:clamp(14px,1.8vw,22px) 0 0;max-width:none;font-size:13.5px!important;line-height:1.6;color:#6B717B;text-align:left}
+html body article.view .pl-h3{font-size:18px;font-weight:500;color:#1E2128;margin:0 0 10px}
+html body article.view .pl-list{margin:0;padding-left:18px}
+html body article.view .pl-list li{margin:6px 0;color:#6B717B}
+html body article.view .pl-list li::marker{color:#B7BCC4}
+html body [data-view="soulshine"] .ss-considered{margin:0 0 clamp(22px,3vw,34px)}
+html body [data-view="soulshine"] .ss-ut-stats{margin-top:22px}
+html body [data-view="soulshine"] .ss-said{margin-top:clamp(22px,3vw,34px)}
+html body [data-view="soulshine"] .ss-considered{margin-bottom:14px!important}
 </style>
 </head>
 <body>
@@ -3221,14 +3230,14 @@ html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span
       <a class="back" href="#work">&larr; All work</a>
       <header class="cs-head">
         <h1 class="cs-title cs-title-logo ss-title-logo"><img src="img/soulshine/title-wordmark.png" alt="Soulshine" width="1047" height="174"></h1>
-        <p class="label ss-sub">A focus lamp &amp; app for digital wellbeing</p>
+        <p class="pl-oneliner">A focus lamp and companion app for digital wellbeing, designed by a team of four for Digital Media Studies 104 at the University of Rochester.</p>
       </header>
 <div class="pl-top ss-top">
       <figure class="ss-phones"><img src="img/soulshine/mobile-mockup.webp?v=6" width="2600" height="1642" alt="Five phones showing the Soulshine About, Product, Companion App, Research and Team pages on mobile"></figure>
       <div class="pl-side">
   <dl class="meta">
         <div><dt class="label">Role</dt><dd>Team Lead &middot; UX/UI Designer</dd></div>
-        <div><dt class="label">Team</dt><dd>Ana Galić, Rosemary Trotter, Yufan Lin, Arthur Chow</dd></div>
+        <div><dt class="label">Team</dt><dd>Rosemary Trotter, presentation and research<br>Yufan Lin, research and interviews<br>Arthur Chow, 3D design</dd></div>
         <div><dt class="label">Tools</dt><dd>Figma, Adobe Photoshop, Claude, Blender</dd></div>
         <div><dt class="label">Duration</dt><dd>Jan 2026 to May 2026</dd></div>
       </dl>
@@ -3241,7 +3250,7 @@ html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span
 <section class="block-section ss-roles" aria-labelledby="ss-role-h">
       <div class="ss-role-cards">
         <div class="hl ss-role-lead">
-          <div class="ss-role-text"><p class="label">Team Lead</p><ul class="ss-pts"><li>Led a team of four across hardware and software</li><li>Ran our workflow, timeline and weekly priorities</li><li>Brought 15 users in at every stage</li></ul></div>
+          <div class="ss-role-text"><p class="label">Team Lead</p><ul class="ss-pts"><li>Led a team of four across hardware and software</li><li>Ran our workflow, timeline and weekly priorities</li><li>Interviewed 15 users about our prototype</li></ul></div>
           <button type="button" class="tx-zoom ss-board" style="--ar:1200/790" data-full="img/soulshine/planning-board.jpg" data-cap="Soulshine planning board · how the team weighed materials, lighting, wiring, scent and sound" aria-label="Enlarge the team's planning board"><img src="img/soulshine/planning-board-3d.webp?v=2" alt="The Soulshine planning board tilted in 3D, with sticky notes lifting off it" width="1200" height="790" loading="lazy"></button>
         </div>
         <div class="hl">
@@ -3286,6 +3295,7 @@ html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span
 <div class="cs8" id="ss-s4" aria-labelledby="ss-s4-h">
 <h2 class="cs8-h" id="ss-s4-h"><span class="cs8-n">04</span>Process</h2>
 <section class="block-section">
+<div class="pl-body ss-considered"><h3 class="pl-h3">What we considered</h3><p>We first thought about making only a physical device or only a mobile app. After talking to potential users during our research, we realized people needed both together, so we designed the lamp and the app as one product.</p></div>
 <p class="cs8-p">After the survey, I built personas, wireframed the website and the app&rsquo;s core flows, mapped how people move through the site, and then designed it in high fidelity on iPhone.</p>
       <div class="ss-flows" id="ss-web" style="margin-top:0">
         <div class="ss-pair">
@@ -3300,16 +3310,25 @@ html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span
 <div class="cs8" id="ss-s5" aria-labelledby="ss-s5-h">
 <h2 class="cs8-h" id="ss-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
 <section class="block-section">
-<p class="cs8-p">We brought 15 users in at every stage of the project, from the first sketches to the finished website.</p>
-<p class="pf-soon cs8-soon">What they found: coming soon.</p>
+<p class="cs8-p">We talked to potential users during our research. When the Figma prototype was done, I had 15 users click through it on their own, with full control, after we explained the project and its meaning. Then I interviewed each of them about accessibility, usability, aesthetics and their overall opinion.</p>
+<div class="stats ss-ut-stats">
+<div class="stat"><p class="label">Clear instructions</p><strong>12/15</strong><span>found the lamp app instructions clear and practical</span></div>
+<div class="stat"><p class="label">Would download</p><strong>11/15</strong><span>said they would download the app if it were available</span></div>
+</div>
+<div class="pl-body ss-said"><h3 class="pl-h3">What users said</h3>
+<ul class="pl-list">
+<li>The idea felt new and innovative.</li>
+<li>They liked the calming dark blue look of the website.</li>
+<li>They liked that the lamp and app can be personalized.</li>
+<li>They believed it could help them calm down and focus on their work.</li>
+</ul></div>
 </section>
 </div>
 
 <div class="cs8" id="ss-s6" aria-labelledby="ss-s6-h">
 <h2 class="cs8-h" id="ss-s6-h"><span class="cs8-n">06</span>Iteration</h2>
 <section class="block-section">
-<p class="cs8-p">I reworked the design after their feedback.</p>
-<p class="pf-soon cs8-soon">What changed, before and after: coming soon.</p>
+<p class="cs8-p">I reworked the design after their feedback. The website first had only a dark mode. Users told us that using only one mode could be hard on their eyes: a dark screen during the day, or a bright one at night. So I added a light and dark mode to every page. You can see both modes on the homepage under Final Product.</p>
 </section>
 </div>
 
@@ -3438,14 +3457,16 @@ html body .arbook.at-cover .arb-count,html body .pf-dn,html body .pf-feat-h span
 <section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What we delivered</p>
           <ul class="noticed-list">
             <li><strong>A live website</strong> in light and dark mode, designed and built by me.</li>
-            <li><strong>A final presentation</strong> delivered on schedule in May 2026.</li>
+            <li><strong>A final presentation</strong> delivered on schedule in May 2026, with very positive feedback on our teamwork and consistency.</li>
+            <li><strong>The only group</strong> in the class to design a physical and a mobile product together.</li>
+            <li><strong>An A</strong> for every member of the team.</li>
           </ul>
         </div></div></section>
 </div>
 
 <div class="cs8" id="ss-s8" aria-labelledby="ss-s8-h">
 <h2 class="cs8-h" id="ss-s8-h"><span class="cs8-n">08</span>Reflection</h2>
-<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving.</p></div></div></section>
+<section class="block-section ss-result"><div class="ss-outcome"><div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">To build around user input at every stage, not just at the end, and to lead a team through strict requirements while the product kept evolving. The audience&rsquo;s questions were about our aesthetic choices and ideation, which showed me how much people care about the why behind a design.</p></div></div></section>
 </div>
 
     
