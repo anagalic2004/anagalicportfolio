@@ -2618,6 +2618,9 @@ html body .pf-ideas-card p{flex:1 1 0;display:flex;flex-direction:column;justify
 [data-view="perfume"] .tx-zoom.bare,[data-view="perfume"] .pf-photo .tx-zoom,[data-view="perfume"] .pf-slide{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 [data-view="perfume"] .tx-zoom.bare:hover,[data-view="perfume"] .pf-photo .tx-zoom:hover,[data-view="perfume"] .pf-slide:hover{transform:translateY(-4px)}
 [data-view="perfume"] .pf-photo .tx-zoom,[data-view="perfume"] .pf-slide{overflow:hidden!important}
+/* Case studies: no line above Overview, no section numbers */
+article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
+.cs8-n{display:none!important}
 </style>
 </head>
 <body>
