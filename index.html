@@ -2640,6 +2640,22 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 [data-view="peaceland"] .pl-links{margin-top:clamp(40px,5vw,64px)}
 [data-view="peaceland"] .block-section > .pl-h3 + .pl-cloud{margin-top:0}
 [data-view="peaceland"] .pl-body + .stats,[data-view="peaceland"] .stats + .pl-body{margin-top:28px}
+[data-view="peaceland"] .pl-noticed-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:28px}
+[data-view="peaceland"] .pl-noticed-row .pl-body{margin:0!important}
+[data-view="peaceland"] .pl-noticed-row .pl-news{margin:0;height:auto!important;min-height:0!important;display:block}
+[data-view="peaceland"] .pl-noticed-row .pl-news .tx-zoom{width:100%;height:auto!important;aspect-ratio:var(--ar)!important;border:0;background:none}
+[data-view="peaceland"] .pl-noticed-row .pl-news img{width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){[data-view="peaceland"] .pl-noticed-row{grid-template-columns:minmax(0,1fr)}}
+[data-view="peaceland"] .pl-fp-media{grid-template-columns:minmax(0,1fr)!important;max-width:640px;margin-bottom:clamp(36px,4.4vw,56px)}
+[data-view="peaceland"] .sec-head{align-items:center}
+[data-view="peaceland"] .sec-head-l{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+[data-view="peaceland"] .sec-head-l .pl-h3{margin:0!important;line-height:1}
+[data-view="peaceland"] .sec-head-l .sub-btn{margin:0!important;align-self:center}
+[data-view="peaceland"] .sec-head > .pl-h3{margin:0!important}
+[data-view="peaceland"] .pl-team{padding:10px 12px 10px 16px!important;gap:12px!important;max-width:300px;border-radius:16px!important}
+[data-view="peaceland"] .pl-team .visit-title{font-size:14.5px!important}
+[data-view="peaceland"] .pl-team .visit-url{font-size:11.5px!important}
+[data-view="peaceland"] .pl-team .visit-circle{width:34px!important;height:34px!important;font-size:14px!important}
 </style>
 </head>
 <body>
@@ -2796,9 +2812,7 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 <div class="cs8" id="pl-s2" aria-labelledby="pl-s2-h">
 <h2 class="cs8-h" id="pl-s2-h"><span class="cs8-n">02</span>The Challenge</h2>
 <div class="pl-body">
-<p>A narrative video game about a country 30 years after a civil war.</p>
-<p>Players relive survivors&rsquo; memories in a museum, and their choices shape its future.</p>
-<p>Set in the fictional country of Streynia and built from real stories from the Balkans, it shows the war through the eyes of people on every side.</p>
+<p>A narrative video game about a country 30 years after a civil war. Players relive survivors&rsquo; memories in a museum, and their choices shape its future. Set in the fictional country of Streynia and built from real stories from the Balkans, it shows the war through the eyes of people on every side.</p>
 </div>
 <div class="pl-cloud"><p>How can a game help young people move past divisions from a war they never lived through?</p></div>
 </div>
@@ -2888,6 +2902,7 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
         <div class="stat"><p class="label">Regions</p><strong>4</strong><span>international regions for playtests and stakeholder interviews</span></div>
         <div class="stat"><p class="label">Languages</p><strong>3</strong><span>languages for the research and playtests</span></div>
       </div>
+<div class="pl-noticed-row">
       <div class="pl-body">
       <h3 class="pl-h3">What players noticed</h3>
       <ul class="pl-list">
@@ -2897,6 +2912,8 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
         <li>Authentic props: the memorial chocolate cake, packing the suitcase, the bakery and the ID badge art.</li>
       </ul>
       </div>
+<figure class="pl-news"><button type="button" class="tx-zoom bare" style="--ar:1604/1383" data-full="img/peaceland/art/newspaper.webp" data-cap="Streynia Times · the in-game newspaper" aria-label="Enlarge: Streynia Times, the in-game newspaper"><img src="img/peaceland/art/newspaper.webp" alt="The in-game newspaper, the Streynia Times of May 14, 2025: Debut of the Memory Tree at the Mirnovo Museum, and 30 Years Since Ceasefire: Has anything changed?" width="1604" height="1383"></button></figure>
+</div>
     </section>
 </div>
 
@@ -2924,7 +2941,6 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
         <span class="label">Opens on YouTube</span>
       </span>
     </a>
-      <figure class="pl-news"><button type="button" class="tx-zoom bare" style="--ar:1604/1383" data-full="img/peaceland/art/newspaper.webp" data-cap="Streynia Times · the in-game newspaper" aria-label="Enlarge: Streynia Times, the in-game newspaper"><img src="img/peaceland/art/newspaper.webp" alt="The in-game newspaper, the Streynia Times of May 14, 2025: Debut of the Memory Tree at the Mirnovo Museum, and 30 Years Since Ceasefire: Has anything changed?" width="1604" height="1383"></button></figure>
 </div>
 <section class="block-section"><h3 class="pl-h3">Gameplay</h3>
       <div class="built-group"><div class="built built-gifs" role="group" aria-label="Gameplay">
