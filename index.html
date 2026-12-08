@@ -2842,6 +2842,20 @@ html body [data-view="soulshine"] .ss-ut-stats .stat .label{background:rgba(255,
 html body [data-view="soulshine"] .ss-ut-stats .stat strong{font-weight:700!important;font-size:clamp(32px,3.4vw,44px)!important;line-height:1.1}
 html body [data-view="soulshine"] .ss-ut-stats .stat span{text-align:center}
 html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weight:500!important;color:#1E2128!important;letter-spacing:0!important;text-transform:none!important}
+/* VALS shares Soulshine styles */
+html body [data-view="vals"] .ss-ut-stats{margin-top:22px}
+html body [data-view="vals"] .ss-said{margin-top:clamp(22px,3vw,34px)}
+html body [data-view="vals"] .ss-ut-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,22px)}
+html body [data-view="vals"] .ss-ut-stats .stat{border:0!important;border-radius:22px;padding:clamp(18px,2.2vw,26px)!important;background:linear-gradient(155deg,#FCFCFD 0%,#F1F3F8 50%,#E4E8F2 100%);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)}
+html body [data-view="vals"] .ss-ut-stats .stat::before{display:none!important}
+html body [data-view="vals"] .ss-ut-stats .stat strong{font-size:clamp(28px,3vw,40px)!important;color:#1E2128!important}
+html body [data-view="vals"] .ss-reflect .pl-h3 + .pl-list{margin-bottom:18px}
+html body [data-view="vals"] .ss-reflect li strong{font-weight:500;color:#3A3F47}
+html body [data-view="vals"] .ss-ut-stats .stat{background:linear-gradient(155deg,#FCFCFD 0%,#F4F4F6 45%,#E9E9EC 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.03),0 1px 2px rgba(16,24,40,.05),0 14px 30px -18px rgba(16,24,40,.22)!important;border-radius:22px!important;padding:30px!important;display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:10px}
+html body [data-view="vals"] .ss-ut-stats .stat .label{background:rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(16,24,40,.06)!important;padding:5px 12px!important;border-radius:999px!important;font-size:13px!important;color:#3A3F47!important;text-transform:none!important;letter-spacing:0!important;margin:0!important}
+html body [data-view="vals"] .ss-ut-stats .stat strong{font-weight:700!important;font-size:clamp(32px,3.4vw,44px)!important;line-height:1.1}
+html body [data-view="vals"] .ss-ut-stats .stat span{text-align:center}
+html body [data-view="vals"] .vl-who{margin-top:22px}html body [data-view="vals"] .vl-considered{margin:0 0 14px}html body [data-view="vals"] .vl-said{margin-top:clamp(22px,3vw,34px)}html body [data-view="vals"] .pl-body li strong{font-weight:500;color:#3A3F47}html body [data-view="vals"] .ss-ut-stats{margin-top:22px}
 </style>
 </head>
 <body>
@@ -3515,14 +3529,14 @@ html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weigh
         <a class="back" href="#work">&larr; All work</a>
         <header class="cs-head">
           <h1 class="cs-title vl-logo-title"><img src="img/vals/logo-3d-clean.png" width="420" height="423" alt="VALS"></h1>
-          <p class="label ss-sub">AI voice assistant</p>
+          <p class="pl-oneliner">An AI voice assistant that reads Terms and Conditions aloud, designed by a team of five for DMST 101 at the University of Rochester.</p>
         </header>
         <div class="pl-top ss-top vl-top">
           <figure class="ss-phones"><img src="img/vals/mobile-mockup.webp?v=2" width="2600" height="1959" alt="Four phones showing the VALS Home, Team, Demo and My Account pages on mobile"></figure>
           <div class="pl-side">
             <dl class="meta">
               <div><dt class="label">Role</dt><dd>Product Design &amp; Front-End Development</dd></div>
-              <div><dt class="label">Team</dt><dd>Ana Galić, Jillian Bell, Emmie Yuan, Kevin Zhang, Phong Nguyen</dd></div>
+              <div><dt class="label">Team</dt><dd>Emmie Yuan, team lead<br>Kevin Zhang, visual designer<br>Phong Nguyen, main researcher<br>Jillian Bell, back-end developer</dd></div>
               <div><dt class="label">Tools</dt><dd>Figma, Figma Sites, React, Adobe Photoshop</dd></div>
               <div><dt class="label">Duration</dt><dd>Aug 2025 to Dec 2025</dd></div>
             </dl>
@@ -3557,6 +3571,7 @@ html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weigh
           <div class="vl-cell"><strong>10,000+</strong><span>words in an average agreement</span></div>
           <div class="vl-cell"><strong>2.2 billion</strong><span>people are visually impaired</span></div>
         </div>
+        <div class="pl-body vl-who"><p>VALS is for people who are visually impaired, and for anyone who doesn&rsquo;t have the time or means to read the thousands of words in an average Terms and Conditions agreement.</p></div>
       </section>
 </div>
 
@@ -3575,7 +3590,8 @@ html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weigh
 <div class="cs8" id="vl-s4" aria-labelledby="vl-s4-h">
 <h2 class="cs8-h" id="vl-s4-h"><span class="cs8-n">04</span>Process</h2>
 <section class="block-section">
-<p class="cs8-p">I researched three language groups, then planned the site in three steps: low-fidelity wireframes, a user flow, and a high-fidelity flow on iPhone.</p>
+<div class="pl-body vl-considered"><h3 class="pl-h3">What we considered</h3><p>We first planned a separate app and website, but people would waste time switching back and forth, so we made VALS a browser extension that opens right next to the agreement. We also dropped our first visual design because it didn&rsquo;t match the confident, authentic look we wanted.</p></div>
+<p class="cs8-p">I researched in English, Chinese and French. We offer six languages: English, Mandarin, Hindi, Spanish, Arabic and French, and we asked fluent students at the University of Rochester to check every translation we couldn&rsquo;t check ourselves. Then I planned the site in three steps: low-fidelity wireframes, a user flow, and a high-fidelity flow on iPhone.</p>
         <div class="ss-flows vl-flows" style="margin-top:0">
           <div class="ss-pair">
           <figure class="ss-flow" style="flex:2.669"><button type="button" class="tx-zoom ss-flow-btn" style="--ar:2800/1049" data-full="img/vals/wireframes.webp" data-cap="Low-fidelity wireframes of the VALS site on iPhone: Home, About, Team, Demo and My Account" aria-label="Enlarge the wireframes"><img src="img/vals/wireframes.webp" width="2800" height="1049" alt="Five grey low-fidelity wireframes on iPhone screens: Home, About, Team, Demo and My Account" loading="lazy"></button></figure>
@@ -3588,12 +3604,26 @@ html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weigh
 
 <div class="cs8" id="vl-s5" aria-labelledby="vl-s5-h">
 <h2 class="cs8-h" id="vl-s5-h"><span class="cs8-n">05</span>Usability Testing</h2>
-<p class="pf-soon cs8-soon">Who tried VALS and what we found: coming soon.</p>
+<p class="cs8-p">International students and people with attention deficit clicked through our Figma website and told us what they thought.</p>
+<div class="stats ss-ut-stats">
+<div class="stat"><p class="label">Risk rating</p><strong>8/10</strong><span>understood the low, medium and high risk rating</span></div>
+<div class="stat"><p class="label">Would use</p><strong>10/10</strong><span>said they would use VALS</span></div>
+</div>
+<div class="pl-body vl-said"><h3 class="pl-h3">What users said</h3>
+<ul class="pl-list">
+<li>They liked the idea and who it was for.</li>
+<li>They liked the one-time purchase, because it shows we care about usability and reaching more people.</li>
+<li>They suggested a future feature: reading back agreements they had already accepted.</li>
+</ul></div>
 </div>
 
 <div class="cs8" id="vl-s6" aria-labelledby="vl-s6-h">
 <h2 class="cs8-h" id="vl-s6-h"><span class="cs8-n">06</span>Iteration</h2>
-<p class="pf-soon cs8-soon">What we changed after testing: coming soon.</p>
+<div class="pl-body"><ul class="pl-list">
+<li><strong>Color scheme.</strong> After users saw our first visual design, we moved to the confident burgundy and sky blue palette you see now.</li>
+<li><strong>Logo.</strong> Feedback moved us from the early wordmark to the VALS character, which I designed and modeled in 3D. Both are under Brand.</li>
+<li><strong>Format.</strong> We made VALS a browser extension so people don&rsquo;t have to switch between a website and an app.</li>
+</ul></div>
 </div>
 
 <div class="cs8" id="vl-s7" aria-labelledby="vl-s7-h">
@@ -3693,11 +3723,11 @@ html body article.view h3.sec-title.ss-sub-h{font-size:18px!important;font-weigh
 
 <div class="cs8" id="vl-s8" aria-labelledby="vl-s8-h">
 <h2 class="cs8-h" id="vl-s8-h"><span class="cs8-n">08</span>Reflection</h2>
-      <section class="block-section ss-result" aria-labelledby="vl-ref-h">
-        <div class="ss-outcome vl-outcome">
-          <div class="ss-oc-col"><p class="ss-oc-tag">What I learned</p><p class="ss-oc-text">The live website is the final product, and it was also our final presentation. VALS taught me how to focus on the specific group I&rsquo;m designing for and put their needs above everything else, so usability and the overall UX and UI had to be clear and practical.</p></div>
-        </div>
-      </section>
+      <div class="pl-body ss-reflect"><h3 class="pl-h3">What we delivered</h3><ul class="pl-list">
+<li><strong>A live website</strong> in six languages, designed and coded by me.</li>
+<li><strong>An A</strong> on our final presentation, with positive comments on our idea and our audience.</li>
+<li><strong>The logo</strong>, which I designed, got a lot of praise.</li>
+</ul><h3 class="pl-h3">What I learned</h3><p>The live website is the final product, and it was also our final presentation. VALS taught me how to focus on the specific group I&rsquo;m designing for and put their needs above everything else, so usability and the overall UX and UI had to be clear and practical.</p></div>
 </div>
 
 
