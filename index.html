@@ -2718,6 +2718,21 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
 [data-view="peaceland"] .pl-head-vbox{border-radius:12px}
 @media (max-width:820px){[data-view="peaceland"] .pl-head{grid-template-columns:auto auto!important}}
 [data-view="peaceland"] .pl-head{grid-template-columns:minmax(0,1fr) auto!important}[data-view="peaceland"] .pl-head-vid{width:clamp(120px,12vw,150px)}
+/* Peaceland: team + video row */
+[data-view="peaceland"] .pl-head{display:block!important}
+[data-view="peaceland"] .pl-crewrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch;margin-top:clamp(22px,3vw,34px)}
+[data-view="peaceland"] .pl-crew-l{display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+[data-view="peaceland"] .pl-crewrow .pl-crew{margin:0!important;padding:0!important;border:0!important}
+[data-view="peaceland"] .pl-crewrow .pl-crew-h{margin:0 0 10px;font-size:13px;font-weight:500;color:#1F232A}
+[data-view="peaceland"] .pl-crewrow .pl-crew-list{display:flex!important;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+[data-view="peaceland"] .pl-crewrow .pl-crew-list li{display:block;font-size:13.5px;line-height:1.5}
+[data-view="peaceland"] .pl-crewrow .pl-crew-list b{font-weight:400;color:#4E545F}
+[data-view="peaceland"] .pl-crewrow .pl-crew-list span{color:#9AA0A8}
+[data-view="peaceland"] .pl-crewrow .pl-crew-list span::before{content:", "}
+[data-view="peaceland"] .pl-crewrow .pl-team{margin:0!important;align-self:flex-start;width:100%;max-width:340px}
+[data-view="peaceland"] .pl-crewrow .pl-head-vid{width:100%!important;margin:0}
+[data-view="peaceland"] .pl-crewrow .pl-head-vbox{height:100%;aspect-ratio:auto;min-height:180px;border-radius:16px}
+@media (max-width:760px){[data-view="peaceland"] .pl-crewrow{grid-template-columns:minmax(0,1fr)}[data-view="peaceland"] .pl-crewrow .pl-head-vbox{aspect-ratio:876/540;height:auto}}
 </style>
 </head>
 <body>
@@ -2857,7 +2872,6 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
         <p class="label">Narrative-driven video game</p>
         <h1 class="cs-title">Peaceland</h1>
       </div>
-        <figure class="pl-head-vid"><div class="pl-head-vbox"><video autoplay muted loop playsinline preload="metadata" poster="img/peaceland/nyc/play-poster.jpg" aria-label="A visitor playing the Peaceland stealth minigame on a tablet"><source src="img/peaceland/nyc/play.mp4" type="video/mp4"></video></div></figure>
         <p class="pl-oneliner">A narrative video game about inherited conflict, researched and built by a 74-person team at the University of Rochester and Rochester Institute of Technology.</p>
       </header>
 <h2 class="cs8-h" id="pl-s1-h"><span class="cs8-n">01</span>Overview</h2>
@@ -2869,14 +2883,15 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
       <div><dt class="label">Role</dt><dd>Narrative and UX/UI Designer<br>Art Researcher</dd></div>
             <div><dt class="label">Duration</dt><dd>January to<br>November 2026</dd></div>
       <div><dt class="label">Tools</dt><dd>Figma, Photoshop, Illustrator<br>Blender, Cinema 4D</dd></div>
-      <div class="pl-crew"><p class="pl-crew-h">Team</p><ul>
+      <div class="meta-mentors"><div class="mm-names"><dt class="label">Mentors</dt><dd>Dr. Marcia Hartwell<br>Prof. Kristana Textor</dd></div><a class="visit-banner v-ss visit-compact pl-team" href="https://www.rit.edu/verticallyintegratedprojects/peaceland-choose-your-memory" target="_blank" rel="noopener" aria-label="74 team members in 3 years, on RIT&rsquo;s Peaceland project page"><span class="visit-copy"><span class="visit-title">74 team members in 3 years</span><span class="visit-url">RIT · Peaceland project page</span></span><span class="visit-circle" aria-hidden="true">&#8599;</span></a></div>
+    </dl>
+<div class="pl-crewrow"><div class="pl-crew-l"><div class="pl-crew"><p class="pl-crew-h">Team</p><ul class="pl-crew-list">
 <li><b>Bella Miller</b><span>Narrative Team Lead</span></li>
 <li><b>Shemar Glasgo</b><span>Narrative Team</span></li>
 <li><b>Ray Chopade</b><span>Narrative Team</span></li>
 <li><b>Chinmay Gaikwad</b><span>Narrative Team</span></li>
-</ul></div>
-      <div class="meta-mentors"><div class="mm-names"><dt class="label">Mentors</dt><dd>Dr. Marcia Hartwell<br>Prof. Kristana Textor</dd></div><a class="visit-banner v-ss visit-compact pl-team" href="https://www.rit.edu/verticallyintegratedprojects/peaceland-choose-your-memory" target="_blank" rel="noopener" aria-label="74 team members in 3 years, on RIT&rsquo;s Peaceland project page"><span class="visit-copy"><span class="visit-title">74 team members in 3 years</span><span class="visit-url">RIT · Peaceland project page</span></span><span class="visit-circle" aria-hidden="true">&#8599;</span></a></div>
-    </dl>
+</ul></div></div><figure class="pl-head-vid"><div class="pl-head-vbox"><video autoplay muted loop playsinline preload="metadata" poster="img/peaceland/nyc/play-poster.jpg" aria-label="A visitor playing the Peaceland stealth minigame on a tablet"><source src="img/peaceland/nyc/play.mp4" type="video/mp4"></video></div></figure></div>
+
 
       </div>
     </div>
@@ -5489,6 +5504,17 @@ article.view:has(.cs8-h) .pm-head{border-bottom:0!important}
     const w = d.closest('.pf-deck-wrap');
     w.querySelector('.prev').addEventListener('click', () => d.scrollBy({left: -d.clientWidth * .8, behavior: 'smooth'}));
     w.querySelector('.next').addEventListener('click', () => d.scrollBy({left: d.clientWidth * .8, behavior: 'smooth'}));
+  })();
+
+  /* Peaceland: team names + project button beside the gameplay video, under the details */
+  (function(){
+    const a=document.querySelector('article[data-view="peaceland"]'); if(!a) return;
+    const box=a.querySelector('.pm-head'), row=a.querySelector('.pl-crewrow'); if(!box||!row) return;
+    const link=box.querySelector('.pm-link .visit-compact')||a.querySelector('.pl-team');
+    if(link) row.querySelector('.pl-crew-l').appendChild(link);
+    const pm=box.querySelector('.pm-link'); if(pm&&!pm.children.length) pm.remove();
+    box.appendChild(row);
+    const side=a.querySelector('.pl-side'); if(side&&!side.children.length) side.remove();
   })();
 })();
 </script>
