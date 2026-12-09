@@ -2961,6 +2961,21 @@ html body .pp-soon .soon-blur > *{filter:blur(18px) saturate(.85)!important}
 html body .pp-soon .soon-blur *{overflow:visible!important;clip-path:none!important}
 html body .work-group-h{letter-spacing:.02em!important}
 html body .hh-line,html body .hh-line .hh-hi{font-size:13px!important;font-weight:500!important;color:#4E545F!important;line-height:1.5!important;background:none!important;-webkit-text-fill-color:#4E545F!important}
+/* Logo moves into the hero, on the right, level with the title line and tabs */
+.hh-logo{display:none}
+@media (min-width:821px){
+  html body header.top{display:none!important}
+  html body .home-hero{position:relative}
+  html body .hh-logo{display:block;position:absolute;right:0;bottom:0;height:calc(100% - 52px);max-height:104px;aspect-ratio:900/362;z-index:3}
+  html body .hh-logo img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(16,24,40,.12));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  html body .hh-logo:hover img{transform:rotate(-4deg) scale(1.05)}
+}
+@media (min-width:821px){
+  html body .home-hero{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:32px}
+  html body .home-hero > *:not(.hh-logo){grid-column:1}
+  html body .hh-logo{position:static!important;grid-column:2;grid-row:2/4;align-self:end;height:100px!important;max-height:none!important;width:auto;margin-bottom:0}
+  html body .home-hero .hh-tabs{margin-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -2985,6 +3000,7 @@ html body .hh-line,html body .hh-line .hh-hi{font-size:13px!important;font-weigh
   <!-- Shared header: name, line and section tabs stay put on Work, Personal and About -->
   <div class="hero-shell">
     <section class="home-hero" aria-label="About Ana">
+      <a class="hh-logo" href="#professional" aria-label="Ana Galic, home"><img src="img/logo-anci.png?v=4" width="900" height="362" alt=""></a>
       <h1 class="hh-name">ANA GALIC</h1>
       <p class="hh-line"><span class="hh-hi">Graphic, UX/UI &amp; Product Designer</span> grounded in Computer Science &amp; Digital Media Studies.</p>
       <nav class="hh-tabs" aria-label="Sections">
