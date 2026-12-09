@@ -2985,6 +2985,18 @@ html body .hh-line,html body .hh-line .hh-hi{font-size:13px!important;font-weigh
   html body .home-hero{grid-template-columns:minmax(0,1fr) 170px!important}
   html body .hh-logo{width:170px!important}
 }
+/* Phones: same blue section buttons as desktop, no Menu box */
+@media (max-width:820px){
+  html body .nav-toggle,html body header.top .top-li,html body #main-nav{display:none!important}
+  html body .hh-tabs{display:flex!important;flex-wrap:wrap;gap:10px 8px!important;margin-top:18px!important}
+  html body .hh-tabs a{height:40px!important;padding:0 16px!important;font-size:15px!important}
+  html body .hh-tabs a.hh-li{padding:0 12px!important}
+}
+@media (max-width:820px){
+  html body .hh-tabs a{display:inline-flex!important;align-items:center;justify-content:center;border-radius:999px!important;text-decoration:none!important;font-weight:500!important;color:#1E3654!important;line-height:1}
+  html body .hh-tabs a .ext{text-decoration:none}
+  html body .hh-tabs .hh-li img{display:block;width:18px;height:18px}
+}
 </style>
 </head>
 <body>
